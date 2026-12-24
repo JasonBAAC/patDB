@@ -141,3 +141,32 @@ def test_grant_preferred_over_publication_in_store(tmp_path):
         assert store.put(parse_kipris(OPEN), OPEN) == 2  # later publication does not replace the grant (Q4-D)
     finally:
         store.close()
+
+
+PCT = Path('tests/fixtures/kr_open_patent_pct_1020157018726.xml').read_bytes()  # 실제 응답 Byte (2026-12-25)
+
+
+def test_real_pct_publication():
+    """PCT 국내단계 문헌은 본문이 PCTPatentCAFDOC (실측 2026-12-25: 46건)."""
+    r = parse_kipris(PCT)
+    assert application_key(r) == 'KR1020157018726'
+    assert (r['document_type'], r['identifier']['number'], r['identifier']['kind_code']) == ('PUBLICATION', '1020150101456', 'A')
+    assert r['body_tag'] == 'PCTPatentCAFDOC' and r['claims'] and r['sections']
+    assert parse_kipris(RAW)['body_tag'] == 'PatentCAFDOC'
+
+
+def test_extra_top_level_elements_kept():
+    extra = RAW.replace('<PatentCAFDOC'.encode(), '<KR_QRCodeInformation>QR</KR_QRCodeInformation><PatentCAFDOC'.encode(), 1)
+    r = parse_kipris(extra)
+    assert [e['tag'] for e in r['other_elements']] == ['KR_QRCodeInformation'] and 'QR' in r['other_elements'][0]['xml']
+
+
+def test_declared_euc_kr_decoded_as_cp949():
+    """실측(2026-12-25): EUC-KR 선언 파일 6건에 CP949 확장 글자. WHATWG Encoding 표준도 EUC-KR 라벨을 windows-949로 처리."""
+    text = RAW.decode('euc-kr').replace('가상 분사 장치{', '똠 분사 장치{', 1)  # '똠'은 EUC-KR 2350자 밖, CP949에만 있음
+    raw = text.encode('cp949')
+    with pytest.raises(UnicodeDecodeError):
+        raw.decode('euc-kr')
+    assert parse_kipris(raw)['title'].startswith('똠 분사 장치')
+    with pytest.raises(CoreError):
+        parse_kipris(raw[:200] + b'\xff' + raw[200:])  # still strict: invalid bytes refused

@@ -61,6 +61,8 @@ def _kr_decode(raw):
     """KR-XML-001: decode strictly with the declared encoding; refuse lossy or mismatched bytes."""
     m = _DECL.match(raw)
     enc = m.group(1).decode('ascii') if m else 'utf-8'
+    if enc.replace('_', '-').lower() == 'euc-kr':
+        enc = 'cp949'  # KIPRIS EUC-KR files carry CP949-only syllables (observed 2026-12-25); WHATWG maps EUC-KR to windows-949
     try:
         text = raw.decode(enc)
         if enc.replace('_', '-').lower() not in ('utf-8', 'utf8') and not raw.isascii():
@@ -99,8 +101,10 @@ def parse_kipris(raw):
     try: root = ET.fromstring(text)  # comments (KR-XML-003) and the stylesheet PI (KR-XML-002) are dropped, never loaded
     except ET.ParseError: raise CoreError(ErrorCode.VALIDATION) from None
     if root.tag not in KR_ROOTS: raise CoreError(ErrorCode.VALIDATION)
-    bib, doc = root.find('KR_Bibliographic'), root.find('PatentCAFDOC')
-    if bib is None or doc is None: raise CoreError(ErrorCode.VALIDATION)
+    bib = root.find('KR_Bibliographic')
+    bodies = [c for c in root if c.tag in ('PatentCAFDOC', 'PCTPatentCAFDOC')]  # PCT national phase: PCTPatentCAFDOC (observed)
+    if bib is None or len(bodies) != 1: raise CoreError(ErrorCode.VALIDATION)
+    doc = bodies[0]
     from .core import normalize_application_number
     try:
         grant = KR_ROOTS[root.tag] == 'GRANT'
@@ -115,7 +119,8 @@ def parse_kipris(raw):
     assets = [{'tag': n.tag, 'attributes': dict(n.attrib), 'section': section}
               for section, path in (('abstract-figure', 'abstract/abstract-figure'), ('drawings', 'drawings'))
               for holder in doc.findall(path) for n in holder.iter('img')]
-    return {'identifier': asdict(ident), 'source_provider': 'KIPRIS', 'document_type': KR_ROOTS[root.tag],
+    return {'identifier': asdict(ident), 'source_provider': 'KIPRIS', 'document_type': KR_ROOTS[root.tag], 'body_tag': doc.tag,
+            'other_elements': [{'tag': c.tag, 'xml': xml(c)} for c in root if isinstance(c.tag, str) and c is not bib and c is not doc],
             'raw_sha256': sha256_bytes(raw), 'publication_date': _kr_date(bib.findtext('KR_PublicationDate' if grant else 'KR_OpenDate')),
             'kr_numbers': {'open_number': (bib.findtext('KR_OpenNumber') or bib.findtext('KR_PublicationNumber') or '').strip() or None,
                            'open_date': _kr_date(bib.findtext('KR_OpenDate')),

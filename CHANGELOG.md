@@ -20,3 +20,4 @@
 2026-12-24: KIPRIS 등록공보(KR_RegisterPatent) 파싱, 일부 전문만 파싱된 출원은 PARTIAL로 재시도, 실제 등록·공개공보 Fixture 추가.
 2026-12-25: DEC-010(KIPRIS_ACCESS_KEY), DEC-011(KR_PublicationDate=등록공보 발행일), DEC-012(배치 최대 100건, collect-kr --repeat) 반영.
 2026-12-25: CLI 실패 메시지에 CoreError 코드 이름 표시(예: CoreError(API)).
+2026-12-25: KIPRIS PCT 국내단계 본문(PCTPatentCAFDOC) 지원, EUC-KR 선언 파일을 CP949로 복호화, 기타 최상위 요소 보존.
