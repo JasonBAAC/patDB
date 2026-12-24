@@ -38,6 +38,18 @@ def normalize_date(value: str | None) -> date | None:
 
 def utc_now(): return datetime.now(timezone.utc)
 
+def normalize_application_number(country, raw) -> str:
+    """Country code + digits, per original 5.3/7.2 examples (US18123456, KR1020050050026); DEC-008.
+    Removes spaces, '/', ',', '-'; never appends a kind code; rejects anything else."""
+    if not isinstance(country,str) or not re.fullmatch('[A-Z]{2}',country) or not isinstance(raw,str): raise ValueError('Invalid application number')
+    s=raw.strip()
+    if len(s)>=2 and s[:2].isalpha():
+        if s[:2]!=country: raise ValueError('Country mismatch')
+        s=s[2:]
+    s=re.sub(r'[ /,-]','',s)
+    if not s.isdigit() or not s.isascii(): raise ValueError('Invalid application number')
+    return country+s
+
 def sha256_bytes(data: bytes) -> str: return hashlib.sha256(data).hexdigest()
 def sha256_file(path: Path) -> str:
     with path.open('rb') as f: return hashlib.file_digest(f,'sha256').hexdigest()

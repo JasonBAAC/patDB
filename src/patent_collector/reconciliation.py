@@ -4,6 +4,7 @@ from contextlib import closing
 from .locking import writer
 from .core import sha256_file, sha256_bytes, require_space
 from .parser import parse_uspto
+from .storage import application_key
 from .reference_registry import registry
 from .consistency import mirror_report
 from .registry_recovery import pending, logical_fingerprint
@@ -26,7 +27,7 @@ def expected(root,digest,key):
     raw=checked(root,'recovery/raw/'+digest+'.xml',digest).read_bytes()
     if sha256_bytes(raw)!=digest: raise ValueError('Raw changed')
     record=parse_uspto(raw,allow_external_dtd=True)
-    if json.loads(key)!=[record['identifier'][k] for k in ('country','number','kind_code')]: raise ValueError('Document identity mismatch')
+    if key!=application_key(record): raise ValueError('Document identity mismatch')
     return [(a['tag'],k,a['attributes'][k]) for a in record['assets'] for k in ('file','cdx-file','mol-file') if a['attributes'].get(k)]
 
 

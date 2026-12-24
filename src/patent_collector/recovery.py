@@ -3,13 +3,13 @@ import json
 from pathlib import Path
 from .providers import asset_manifest
 from .core import safe_path, atomic_create, sha256_bytes
+from .storage import application_key
 
 
 def prepare_assets(store, record, directory, *, publish=True):
     if store.backend != 'sqlite':
         raise ValueError('SQLite authoritative')
-    ident=record['identifier']
-    key=json.dumps([ident['country'],ident['number'],ident.get('kind_code')])
+    key=application_key(record)
     rows=asset_manifest(record,directory)
     root=store.path.parents[3]
     for row in rows:
@@ -31,8 +31,7 @@ def prepare_assets(store, record, directory, *, publish=True):
 
 
 def write_assets(store, record, revision, rows):
-    ident=record['identifier']
-    key=json.dumps([ident['country'],ident['number'],ident.get('kind_code')])
+    key=application_key(record)
     store.db.execute('CREATE TABLE IF NOT EXISTS document_asset(document_key TEXT, revision INTEGER, ordinal INTEGER, payload TEXT NOT NULL, PRIMARY KEY(document_key,revision,ordinal), FOREIGN KEY(document_key,revision) REFERENCES document_revision(document_key,revision))')
     # Never downgrade a previously verified asset to MISSING on replay.
     prior={i:json.loads(p) for i,p in store.db.execute('SELECT ordinal,payload FROM document_asset WHERE document_key=? AND revision=?',(key,revision))}

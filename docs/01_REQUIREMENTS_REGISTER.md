@@ -139,7 +139,7 @@
 | Q132 | D | 국가·연도 선택 및 전체 통합 조회 지원 | CONFIRMED_SOURCE | RECOMMENDED_FORM_ACCEPTED 11381 |
 | Q133 | D | 분할 모드 변경 및 검증 가능한 Migration 지원 | CONFIRMED_SOURCE | RECOMMENDED_FORM_ACCEPTED 11382 |
 | Q134 | E | 전역 업무 식별자와 로컬 INTEGER 병행 | CONFIRMED_SOURCE | RECOMMENDED_FORM_ACCEPTED 11383 |
-| Q135 | D | 국가별 번호 정규화 규칙을 적용한 국가코드 + 출원번호 | CONFIRMED_SOURCE | RECOMMENDED_FORM_ACCEPTED 11384 |
+| Q135 | D | 국가별 번호 정규화 규칙을 적용한 국가코드 + 출원번호 | CONFIRMED_SOURCE (수정 DEC-008) | RECOMMENDED_FORM_ACCEPTED 11384 |
 | Q136 | D | 국가코드 + 정규화 문헌번호 + Kind Code 및 예외 처리 | CONFIRMED_SOURCE | RECOMMENDED_FORM_ACCEPTED 11385 |
 | Q137 | D | 전역 식별자 및 관리 DB의 경량 문헌 위치 인덱스 사용 | CONFIRMED_SOURCE | RECOMMENDED_FORM_ACCEPTED 11386 |
 | Q138 | D | DB 내부 제약조건 적용 및 분할 DB 간 논리적 무결성 검증 | CONFIRMED_SOURCE | RECOMMENDED_FORM_ACCEPTED 11387 |
@@ -314,3 +314,4 @@
 | DEC-005 | Linux/WSL2 운영 | 운영 환경은 Linux Server(WSL2 Ubuntu) — 재확인 Q35·Q51; 대체 Q272 | CONFIRMED_OWNER_DECISION | OWNER_DECISION 2026-12-24 |
 | DEC-006 | SQLite3·DuckDB DB 파일 분할 | SQLite3와 DuckDB는 DB 파일을 분할(기본 COUNTRY_YEAR) — 재확인 Q67; 대체 Q29 | CONFIRMED_OWNER_DECISION | OWNER_DECISION 2026-12-24 |
 | DEC-007 | Specification Column JSON 타입 통일 | Specification Column은 abstract를 포함해 JSON 타입으로 통일 — 재확인 Q9; 수정 Q41; 영향 검토 Q98·Q148; Q41 원문 "abstract는 String" → abstract도 JSON | CONFIRMED_OWNER_DECISION | OWNER_DECISION 2026-12-24 |
+| DEC-008 | US18123456 | 출원번호 키는 국가코드와 정규화 번호를 구분자 없이 결합 (예: US18123456, KR1020050050026). 공백·/·,·- 제거, Kind Code 미부착 — 재확인 Q43; 수정 Q135; Q135-D 원문 표기 "US:{normalizedApplicationNumber}" → 구분자 없는 "US18123456" | CONFIRMED_OWNER_DECISION | OWNER_DECISION 2026-12-24 |

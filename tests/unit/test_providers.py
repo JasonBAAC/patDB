@@ -17,7 +17,9 @@ def test_cpc_revision(tmp_path):
         assert ingest_cpc(tmp_path,adapter,'1020060118886',2006,0)==1
     s=Store(tmp_path,'KR',2006)
     try:
-        row=s.db.execute('SELECT payload FROM document_revision').fetchone()
+        # CPC is an application-scoped dataset, kept apart from the document row (DEC-002)
+        assert s.db.execute('SELECT COUNT(*) FROM document_revision').fetchone()==(0,)
+        row=s.db.execute("SELECT payload FROM application_dataset WHERE application_key='KR1020060118886' AND is_current=1").fetchone()
         assert json.loads(row[0])['classifications'][0]['role'] is None
     finally: s.close()
 

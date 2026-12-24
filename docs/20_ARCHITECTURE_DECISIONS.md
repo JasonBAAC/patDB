@@ -11,7 +11,9 @@
 | 세 DB(SQLite3·DuckDB·MongoDB) 독립 적재 | 확정 | Q15-F, DEC-001, DEC-003 |
 | SQLite outbox → DuckDB 증분 동기화 | 재검토 | Q123-B 대체(DEC-003) |
 | SQLite3·DuckDB COUNTRY_YEAR 분할 | 확정 | Q67, DEC-006 |
-| 출원번호 PK 단일 Row 저장 | 확정 | Q3-C, DEC-002 |
+| 출원번호 PK 단일 Row 저장, 키 형식 `US18123456` | 확정 | Q3-C, DEC-002, DEC-008 |
+| 기존 문헌 키 Partition은 거부(변환 없음, 삭제 없음) | 확정 | 소유자 결정 2026-12-24 |
+| `application_document`·`application_dataset` 보조 테이블 | PROPOSED | 원문 근거 없음 |
 | Linux/WSL2 운영 | 확정 | DEC-005 |
 | Bounded queue, Single Writer | 확정 | Q195-D, Q201-D |
 | Job 상태명은 구현 유지, 원문 상태와 대응표만 관리 (`13`) | 확정 | 소유자 결정 2026-12-24 |

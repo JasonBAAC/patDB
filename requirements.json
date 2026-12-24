@@ -1758,7 +1758,8 @@
    "source": "2026_patentDB_PRD.md",
    "kind": "RECOMMENDED_FORM_ACCEPTED",
    "line": 11384,
-   "question_line": 10979
+   "question_line": 10979,
+   "amended_by": "DEC-008"
   }
  },
  {
@@ -4080,6 +4081,29 @@
     "Q41"
    ],
    "amendment": "Q41 원문 \"abstract는 String\" → abstract도 JSON"
+  }
+ },
+ {
+  "id": "DEC-008",
+  "answer": "US18123456",
+  "answer_meaning": "출원번호 키는 국가코드와 정규화 번호를 구분자 없이 결합 (예: US18123456, KR1020050050026). 공백·/·,·- 제거, Kind Code 미부착",
+  "status": "CONFIRMED_OWNER_DECISION",
+  "production_blocker": false,
+  "evidence": {
+   "source": "2026_patentDB_PRD.md",
+   "kind": "OWNER_DECISION",
+   "decided": "2026-12-24",
+   "affirms": [
+    "Q43"
+   ],
+   "amends": [
+    "Q135"
+   ],
+   "lines": [
+    2705,
+    7149
+   ],
+   "amendment": "Q135-D 원문 표기 \"US:{normalizedApplicationNumber}\" → 구분자 없는 \"US18123456\""
   }
  }
 ]

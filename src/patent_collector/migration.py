@@ -1,6 +1,7 @@
 """Conservative legacy manifest migration from committed revision evidence."""
 import json, re, sqlite3
 from .locking import writer
+from .storage import application_key
 from .journal import connect
 from .core import safe_path, sha256_file, require_space, CoreError
 from .integrity import snapshot
@@ -30,7 +31,7 @@ def _migrate(root, minimum=10_000_000_000, dry_run=False):
                 if sha256_file(raw)!=digest: raise ValueError('Invalid raw')
                 from .providers import UsptoFixture
                 record=UsptoFixture().parse(raw.read_bytes())
-                ident=record['identifier']; key=json.dumps([ident[k] for k in ('country','number','kind_code')])
+                ident=record['identifier']; key=application_key(record)
                 path=safe_path(root,f"db/sqlite/{ident['country']}/{year}.sqlite")
                 from contextlib import closing
                 with closing(sqlite3.connect(path.as_uri()+'?mode=ro',uri=True)) as part:

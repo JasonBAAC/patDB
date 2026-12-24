@@ -7,7 +7,7 @@ from pathlib import Path
 from .api import Client, OfflineTransport, Request, Response
 from .core import safe_path, require_space, sha256_bytes, CoreError, ErrorCode
 from .providers import UsptoFixture
-from .storage import Store
+from .storage import Store, application_key
 from .recovery import reconcile_assets, prepare_assets
 import sqlite3
 from . import journal
@@ -42,7 +42,7 @@ def collect(root, files, year, minimum=10_000_000_000, *, asset_directory=None, 
                     record=UsptoFixture().parse(raw)
                     store=Store(root,record['identifier']['country'],year,minimum=minimum)
                     try:
-                        key=json.dumps([record['identifier'][k] for k in ('country','number','kind_code')])
+                        key=application_key(record)
                         rev=store.db.execute('SELECT revision FROM document_revision WHERE document_key=? AND raw_sha256=? ORDER BY revision DESC',(key,digest)).fetchone()
                         if rev:
                             from .recovery import write_assets
@@ -67,7 +67,7 @@ def collect(root, files, year, minimum=10_000_000_000, *, asset_directory=None, 
                 try:
                     rows=journal.asset_rows(root,db,year,digest,store,record,directory,minimum,replay)
                     journal.stage(db,year,digest,"BLOB_READY")
-                    key=json.dumps([record["identifier"][k] for k in ("country","number","kind_code")])
+                    key=application_key(record)
                     existing=store.db.execute("SELECT revision FROM document_revision WHERE document_key=? AND raw_sha256=? ORDER BY revision DESC",(key,digest)).fetchone()
                     if existing:
                         from .recovery import write_assets
