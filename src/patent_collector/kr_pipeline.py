@@ -70,7 +70,8 @@ def parse_discovery(raw):
 
 def parse_fulltext_info(raw):
     out = []
-    for n in _xml(raw).findall('filePathInfo'):
+    items = _xml(raw)  # live element is fullTextFileInfo (observed 2026-12-24); original 9.3 sample: filePathInfo
+    for n in [c for c in items if c.tag in ('fullTextFileInfo', 'filePathInfo')]:
         path = (n.findtext('path') or '').strip()
         if not path: raise CoreError(ErrorCode.VALIDATION)
         out.append({'doc_name': (n.findtext('docName') or '').strip() or None, 'path': path})
@@ -154,7 +155,7 @@ def collect_kr(root, api, open_date, minimum=10_000_000_000, *, limit=None):
     try:
         db.execute('CREATE TABLE IF NOT EXISTS kr_task(application_number TEXT PRIMARY KEY, open_date TEXT NOT NULL, status TEXT NOT NULL, error TEXT)'); commit(db)
         found = discover(api, open_date)
-        report = dict(found, succeeded=0, skipped=0, deferred=0, failed=0, remaining=0, errors={}, production_enabled=False)
+        report = dict(found, patents=len(found['patents']), succeeded=0, skipped=0, deferred=0, failed=0, remaining=0, errors={}, production_enabled=False)
         processed = 0
         for number in found['patents']:
             row = db.execute('SELECT status FROM kr_task WHERE application_number=?', (number,)).fetchone()

@@ -165,3 +165,16 @@ def test_unexpected_search_start_refused(tmp_path):
     a, _ = api(tmp_path, [page(['1020140022331'], 2), page(['1020050050026'], 2, start=2)])  # docsStart=2 must echo 1
     with pytest.raises(CoreError):
         discover(a, '20150903')
+
+
+def test_fulltext_info_live_element_name():
+    """실측(2026-12-24): 실제 응답 요소는 fullTextFileInfo (원문 9.3 샘플은 filePathInfo). 둘 다 허용."""
+    raw = ('<?xml version="1.0" encoding="UTF-8"?>\r\n<response><header><resultCode>00</resultCode><resultMsg>success</resultMsg></header>'
+           '<body><items><fullTextFileInfo ><docName>1020140083007.xml</docName><path>U1</path></fullTextFileInfo >'
+           '<fullTextFileInfo ><docName>1020140083007.xml</docName><path>U2</path></fullTextFileInfo ></items></body></response>').encode()
+    assert [e['path'] for e in parse_fulltext_info(raw)] == ['U1', 'U2']
+
+
+def test_report_counts_patents_instead_of_listing(tmp_path):
+    a, _ = api(tmp_path, [page(['1020140022331'], 1), info(FILE_URL), DOC])
+    assert collect_kr(tmp_path, a, '20150903', minimum=0)['patents'] == 1

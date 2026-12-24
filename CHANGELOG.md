@@ -16,3 +16,4 @@
 2026-12-24: sync_partition(SQLite outbox→DuckDB 동기화)·outbox·stream_reconcile·mirror_assets·CLI sync 제거, mirror_report를 Canonical 대조 점검으로 교체.
 2026-12-24: KR 문헌 수집 Pipeline(kr_pipeline.collect_kr, CLI collect-kr --live --limit) 및 실제 HTTP 전송(api.HttpTransport, Q225-D·Q226-D) 추가. 기본은 차단.
 2026-12-24: KIPRIS 공개일 검색 docsStart 규칙 실측 반영(1부터 세는 Record 위치, Page 30건, SearchStartNumber=docsStart-1).
+2026-12-24: KIPRIS 전문파일정보 실제 요소 이름(fullTextFileInfo) 허용, collect-kr Report는 특허 목록 대신 건수 표시.
