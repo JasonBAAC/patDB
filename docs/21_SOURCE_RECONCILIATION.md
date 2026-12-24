@@ -4,6 +4,7 @@
 - 대조 대상: `requirements.json` Q1~Q300 (원문 반영 전 상태: SOURCE_MISSING 56, APPROVED_OPTION_UNRESOLVED 241, CONFIRMED_TEXT 5)
 - 도구: `scripts/reconcile_source.py` → `reports/source-reconciliation.json` (원문 문자열만 추출, 추정 없음)
 - 결과: 300/300 원문 근거 확인, 등록부 응답 문자와 불일치 0건
+- 반영: 2026-12-24 `requirements.json`·`01_REQUIREMENTS_REGISTER.md` 갱신. Q38은 소유자 결정으로 A(PatentDB 전용 ID) 확정. 아래 표의 "등록부 기존 상태"는 갱신 전 값
 
 ## 근거 유형
 
@@ -17,7 +18,7 @@
 
 ## 검토 필요 사항 (추정하지 않음)
 
-1. **Q38 KIPRIS Plus ID 사용 범위**: 원문 확정표에도 "미확정"으로 기재됨. 여전히 열린 항목.
+1. **Q38 KIPRIS Plus ID 사용 범위**: 원문 확정표에는 "미확정"으로 기재됨. 2026-12-24 소유자가 A(PatentDB 전용 ID)로 확정.
 2. **Q36~Q72**: 사용자 답변 문장 자체는 원문에 없고 후속 PRD의 재기술만 존재. 원문 전체를 승인했으므로 근거로 인정 가능하나, 등록부에는 근거 유형을 구분해 기록할 것을 제안.
 3. **자유서술 답변 Q5, Q7, Q26**: Q26 "제안대로 진행"은 원문 Q26 본문의 제안을 가리킴. 선택지 문자로 환원하지 않음.
 4. **Q3**: 답변 "C"와 함께 "applicationNumber가 primary key"라는 추가 진술 있음(권장안 B와 다름).

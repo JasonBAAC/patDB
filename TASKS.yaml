@@ -1,14 +1,16 @@
 tasks:
   - id: WBS-001
     title: Repository initialization
-    status: READY
+    status: DONE
+    note: git initialized and Phase artifacts archived to reports/ (2026-12-24)
   - id: WBS-002
     title: Development environment
     status: BACKLOG
     dependencies: [WBS-001]
   - id: FINAL-001
     title: Recover approved requirements
-    status: BLOCKED
+    status: DONE
+    note: 2026_patentDB_PRD.md approved; Q1-Q300 reconciled, Q38=A by owner (2026-12-24)
   - id: WBS-003-056
     title: Remaining WBS (see previous Phase 3.8)
     status: BACKLOG
