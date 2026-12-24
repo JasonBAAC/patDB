@@ -1,6 +1,6 @@
 # 요구사항 등록부
 
-근거: 승인 원문 `2026_patentDB_PRD.md` (SHA-256 `9543027…a1b2a3`). 대조 방법과 근거 유형은 `21_SOURCE_RECONCILIATION.md` 참조.
+근거: 승인 원문 `2026_patentDB_PRD.md` (SHA-256 `9543027…a1b2a3`). 대조 방법과 근거 유형은 `21_SOURCE_RECONCILIATION.md`, 원문 내 상충과 소유자 결정은 `22_DESIGN_RECONCILIATION.md` 참조.
 상태: CONFIRMED_SOURCE(원문 근거 확정), CONFIRMED_OWNER_DECISION(소유자 결정), CONFIRMED_TEXT(기존 확정 문구), SUPERSEDED_BY_OWNER_DECISION(소유자 결정으로 대체).
 
 | ID | 응답 | 의미(원문 선택지) | 상태 | 근거 |
@@ -33,7 +33,7 @@
 | Q26 | 제안대로 진행 |  | CONFIRMED_SOURCE | USER_REPLY 4367 |
 | Q27 | C | 원본 및 PNG 모두 저장 | CONFIRMED_SOURCE | USER_REPLY 4368 |
 | Q28 | B | API 대표도면 우선, 없으면 첫 번째 도면 사용 | CONFIRMED_SOURCE | USER_REPLY 4369 |
-| Q29 | A | DB 종류별 단일 파일 | CONFIRMED_SOURCE | USER_REPLY 4370 |
+| Q29 | A | DB 종류별 단일 파일 | SUPERSEDED_BY_OWNER_DECISION (DEC-006) | USER_REPLY 4370 |
 | Q30 | E | 파일 유형별 최적 압축 방식 적용 | CONFIRMED_SOURCE | USER_REPLY 4371 |
 | Q31 | D | 압축 JSONL | CONFIRMED_SOURCE | USER_REPLY 4372 |
 | Q32 | D | 문헌 변경 이력과 주요 서지정보 변경 이력 유지 | CONFIRMED_SOURCE | USER_REPLY 4373 |
@@ -127,7 +127,7 @@
 | Q120 | D | C + 원본 해시·파서 버전·정규화 버전·처리 작업 ID 저장 | CONFIRMED_SOURCE | RECOMMENDED_FORM_ACCEPTED 10441 |
 | Q121 | D | SQLite3는 운영·조회용, DuckDB는 분석용으로 구분 | CONFIRMED_SOURCE | RECOMMENDED_FORM_ACCEPTED 11370 |
 | Q122 | A | SQLite3 | CONFIRMED_SOURCE | RECOMMENDED_FORM_ACCEPTED 11371 |
-| Q123 | B | SQLite3 적재 후 DuckDB 동기화 | CONFIRMED_SOURCE | RECOMMENDED_FORM_ACCEPTED 11372 |
+| Q123 | B | SQLite3 적재 후 DuckDB 동기화 | SUPERSEDED_BY_OWNER_DECISION (DEC-003) | RECOMMENDED_FORM_ACCEPTED 11372 |
 | Q124 | D | 건수·시간·작업 완료 기준을 설정 가능하도록 구성 | CONFIRMED_SOURCE | RECOMMENDED_FORM_ACCEPTED 11373 |
 | Q125 | D | SQLite3 데이터 유지·동기화 Queue 등록·정합성 검증 | CONFIRMED_SOURCE | RECOMMENDED_FORM_ACCEPTED 11374 |
 | Q126 | D | 전체·국가·연도·테이블 단위 재구성 | CONFIRMED_SOURCE | RECOMMENDED_FORM_ACCEPTED 11375 |
@@ -276,7 +276,7 @@
 | Q269 | D | 자동 실행·Report·이력·회귀 비교 | CONFIRMED_SOURCE | RECOMMENDED_FORM_ACCEPTED 16872 |
 | Q270 | D | 기능·정합성·보안·복구·성능 통합 합격 기준 | CONFIRMED_SOURCE | RECOMMENDED_FORM_ACCEPTED 16873 |
 | Q271 | D | Python 3.12 기본 및 3.13 호환성 검증 | CONFIRMED_SOURCE | RECOMMENDED_FORM_ACCEPTED 18550 |
-| Q272 | D | Windows 우선 개발 및 Linux 호환 아키텍처 | CONFIRMED_SOURCE | RECOMMENDED_FORM_ACCEPTED 18551 |
+| Q272 | D | Windows 우선 개발 및 Linux 호환 아키텍처 | SUPERSEDED_BY_OWNER_DECISION (DEC-005) | RECOMMENDED_FORM_ACCEPTED 18551 |
 | Q273 | D | uv 기반 재현 가능한 설치 및 자동 초기화 | CONFIRMED_SOURCE | RECOMMENDED_FORM_ACCEPTED 18552 |
 | Q274 | D | pyproject.toml 기반 모듈형 Python Package | CONFIRMED_SOURCE | RECOMMENDED_FORM_ACCEPTED 18553 |
 | Q275 | D | 초기 소스코드·Wheel 지원 및 추후 실행파일·Container 확장 | CONFIRMED_SOURCE | RECOMMENDED_FORM_ACCEPTED 18554 |
@@ -307,5 +307,10 @@
 | Q300 | D | 통합 PRD·개발 명세·Schema·테스트·AI 개발 지침 패키지 | CONFIRMED_SOURCE | RECOMMENDED_FORM_ACCEPTED 18579 |
 | Q55-US-FIX | applicationMetaData.earliestPublicationDate |  | CONFIRMED_TEXT |  |
 | Q55-KR-CPC | patentCpcInfo |  | CONFIRMED_TEXT |  |
-| DEC-001 | MongoDB 유지 | SQLite3·DuckDB·MongoDB 세 DB 적재 유지 (Q15·Q52·Q54 재확인) | CONFIRMED_OWNER_DECISION | OWNER_DECISION 2026-12-24 |
-| DEC-002 | 저장 단위는 Q3-C | 출원번호(PK) 기준 하나의 Row에 공개·등록문헌 함께 저장. Q93 대체, Q82·Q135~Q137 영향 검토 | CONFIRMED_OWNER_DECISION | OWNER_DECISION 2026-12-24 |
+| DEC-001 | MongoDB 유지 | SQLite3·DuckDB·MongoDB 세 DB 적재 요구사항 유지 (원문 9319행 이후 누락분 포함) — 재확인 Q15·Q52·Q54 | CONFIRMED_OWNER_DECISION | OWNER_DECISION 2026-12-24 |
+| DEC-002 | 저장 단위는 Q3-C | 출원번호(applicationNumber, Primary Key) 기준 하나의 Row에 공개·등록문헌을 함께 저장 — 재확인 Q3; 대체 Q93; 영향 검토 Q82·Q135·Q136·Q137 | CONFIRMED_OWNER_DECISION | OWNER_DECISION 2026-12-24 |
+| DEC-003 | 세 DB 독립 적재 | Canonical JSON을 기준으로 SQLite3·DuckDB·MongoDB에 각각 독립적으로 적재 — 재확인 Q15; 대체 Q123; 영향 검토 Q122·Q124·Q125·Q204 | CONFIRMED_OWNER_DECISION | OWNER_DECISION 2026-12-24 |
+| DEC-004 | Canonical 삭제 없이 보존 | Canonical 데이터는 삭제 없이 보존 — 영향 검토 Q86; 미결: 원본(Raw) 데이터 자동 삭제 허용 여부는 이 결정에 명시되지 않음 | CONFIRMED_OWNER_DECISION | OWNER_DECISION 2026-12-24 |
+| DEC-005 | Linux/WSL2 운영 | 운영 환경은 Linux Server(WSL2 Ubuntu) — 재확인 Q35·Q51; 대체 Q272 | CONFIRMED_OWNER_DECISION | OWNER_DECISION 2026-12-24 |
+| DEC-006 | SQLite3·DuckDB DB 파일 분할 | SQLite3와 DuckDB는 DB 파일을 분할(기본 COUNTRY_YEAR) — 재확인 Q67; 대체 Q29 | CONFIRMED_OWNER_DECISION | OWNER_DECISION 2026-12-24 |
+| DEC-007 | Specification Column JSON 타입 통일 | Specification Column은 JSON 타입으로 통일 — 재확인 Q9·Q41; 영향 검토 Q98·Q148; 미결: Q41 원문은 abstract를 String으로 두었음. abstract 포함 여부 미명시 | CONFIRMED_OWNER_DECISION | OWNER_DECISION 2026-12-24 |

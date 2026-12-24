@@ -57,6 +57,18 @@ def test_owner_decisions_recorded():
 
 
 def test_superseded_entries_point_to_decision():
-    sup = [r for r in QS if r['status'] == 'SUPERSEDED_BY_OWNER_DECISION']
-    assert [r['id'] for r in sup] == ['Q93']
-    assert sup[0]['evidence']['superseded_by'] == 'DEC-002'
+    sup = {r['id']: r['evidence']['superseded_by'] for r in QS if r['status'] == 'SUPERSEDED_BY_OWNER_DECISION'}
+    assert sup == {'Q29': 'DEC-006', 'Q93': 'DEC-002', 'Q123': 'DEC-003', 'Q272': 'DEC-005'}
+    for q, dec in sup.items():
+        assert q in DECISIONS[dec]['evidence']['supersedes']
+
+
+def test_conflict_decisions_d3_to_d7():
+    assert sorted(DECISIONS) == [f'DEC-00{i}' for i in range(1, 8)]
+    assert DECISIONS['DEC-003']['evidence']['affirms'] == ['Q15']
+    assert DECISIONS['DEC-005']['evidence']['affirms'] == ['Q35', 'Q51']
+    assert DECISIONS['DEC-006']['evidence']['affirms'] == ['Q67']
+    assert DECISIONS['DEC-007']['evidence']['affirms'] == ['Q9', 'Q41']
+    for d in DECISIONS.values():
+        for q in d['evidence'].get('affirms', []) + d['evidence'].get('review', []):
+            assert next(r for r in QS if r['id'] == q)['status'] == 'CONFIRMED_SOURCE', (d['id'], q)

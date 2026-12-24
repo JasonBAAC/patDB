@@ -368,13 +368,14 @@
   "id": "Q29",
   "answer": "A",
   "answer_meaning": "DB 종류별 단일 파일",
-  "status": "CONFIRMED_SOURCE",
+  "status": "SUPERSEDED_BY_OWNER_DECISION",
   "production_blocker": false,
   "evidence": {
    "source": "2026_patentDB_PRD.md",
    "kind": "USER_REPLY",
    "line": 4370,
-   "question_line": 4201
+   "question_line": 4201,
+   "superseded_by": "DEC-006"
   }
  },
  {
@@ -1592,13 +1593,14 @@
   "id": "Q123",
   "answer": "B",
   "answer_meaning": "SQLite3 적재 후 DuckDB 동기화",
-  "status": "CONFIRMED_SOURCE",
+  "status": "SUPERSEDED_BY_OWNER_DECISION",
   "production_blocker": false,
   "evidence": {
    "source": "2026_patentDB_PRD.md",
    "kind": "RECOMMENDED_FORM_ACCEPTED",
    "line": 11372,
-   "question_line": 10780
+   "question_line": 10780,
+   "superseded_by": "DEC-003"
   }
  },
  {
@@ -3529,13 +3531,14 @@
   "id": "Q272",
   "answer": "D",
   "answer_meaning": "Windows 우선 개발 및 Linux 호환 아키텍처",
-  "status": "CONFIRMED_SOURCE",
+  "status": "SUPERSEDED_BY_OWNER_DECISION",
   "production_blocker": false,
   "evidence": {
    "source": "2026_patentDB_PRD.md",
    "kind": "RECOMMENDED_FORM_ACCEPTED",
    "line": 18551,
-   "question_line": 17107
+   "question_line": 17107,
+   "superseded_by": "DEC-005"
   }
  },
  {
@@ -3959,6 +3962,116 @@
     "Q137"
    ],
    "conflict": "docs/22_DESIGN_RECONCILIATION.md D-2"
+  }
+ },
+ {
+  "id": "DEC-003",
+  "answer": "세 DB 독립 적재",
+  "answer_meaning": "Canonical JSON을 기준으로 SQLite3·DuckDB·MongoDB에 각각 독립적으로 적재",
+  "status": "CONFIRMED_OWNER_DECISION",
+  "production_blocker": false,
+  "evidence": {
+   "source": "2026_patentDB_PRD.md",
+   "kind": "OWNER_DECISION",
+   "decided": "2026-12-24",
+   "affirms": [
+    "Q15"
+   ],
+   "supersedes": [
+    "Q123"
+   ],
+   "review": [
+    "Q122",
+    "Q124",
+    "Q125",
+    "Q204"
+   ],
+   "conflict": "docs/22_DESIGN_RECONCILIATION.md D-3"
+  }
+ },
+ {
+  "id": "DEC-004",
+  "answer": "Canonical 삭제 없이 보존",
+  "answer_meaning": "Canonical 데이터는 삭제 없이 보존",
+  "status": "CONFIRMED_OWNER_DECISION",
+  "production_blocker": false,
+  "evidence": {
+   "source": "2026_patentDB_PRD.md",
+   "kind": "OWNER_DECISION",
+   "decided": "2026-12-24",
+   "affirms": [],
+   "lines": [
+    19070
+   ],
+   "review": [
+    "Q86"
+   ],
+   "open_question": "원본(Raw) 데이터 자동 삭제 허용 여부는 이 결정에 명시되지 않음",
+   "conflict": "docs/22_DESIGN_RECONCILIATION.md D-6"
+  }
+ },
+ {
+  "id": "DEC-005",
+  "answer": "Linux/WSL2 운영",
+  "answer_meaning": "운영 환경은 Linux Server(WSL2 Ubuntu)",
+  "status": "CONFIRMED_OWNER_DECISION",
+  "production_blocker": false,
+  "evidence": {
+   "source": "2026_patentDB_PRD.md",
+   "kind": "OWNER_DECISION",
+   "decided": "2026-12-24",
+   "affirms": [
+    "Q35",
+    "Q51"
+   ],
+   "supersedes": [
+    "Q272"
+   ],
+   "conflict": "docs/22_DESIGN_RECONCILIATION.md D-5"
+  }
+ },
+ {
+  "id": "DEC-006",
+  "answer": "SQLite3·DuckDB DB 파일 분할",
+  "answer_meaning": "SQLite3와 DuckDB는 DB 파일을 분할(기본 COUNTRY_YEAR)",
+  "status": "CONFIRMED_OWNER_DECISION",
+  "production_blocker": false,
+  "evidence": {
+   "source": "2026_patentDB_PRD.md",
+   "kind": "OWNER_DECISION",
+   "decided": "2026-12-24",
+   "affirms": [
+    "Q67"
+   ],
+   "supersedes": [
+    "Q29"
+   ],
+   "lines": [
+    6683
+   ],
+   "conflict": "docs/22_DESIGN_RECONCILIATION.md D-4"
+  }
+ },
+ {
+  "id": "DEC-007",
+  "answer": "Specification Column JSON 타입 통일",
+  "answer_meaning": "Specification Column은 JSON 타입으로 통일",
+  "status": "CONFIRMED_OWNER_DECISION",
+  "production_blocker": false,
+  "evidence": {
+   "source": "2026_patentDB_PRD.md",
+   "kind": "OWNER_DECISION",
+   "decided": "2026-12-24",
+   "affirms": [
+    "Q9",
+    "Q41"
+   ],
+   "review": [
+    "Q98",
+    "Q148"
+   ],
+   "open_question": "Q41 원문은 abstract를 String으로 두었음. abstract 포함 여부 미명시",
+   "conflict": "docs/22_DESIGN_RECONCILIATION.md D-7"
   }
  }
 ]
