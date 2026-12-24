@@ -68,7 +68,17 @@ def test_conflict_decisions_d3_to_d7():
     assert DECISIONS['DEC-003']['evidence']['affirms'] == ['Q15']
     assert DECISIONS['DEC-005']['evidence']['affirms'] == ['Q35', 'Q51']
     assert DECISIONS['DEC-006']['evidence']['affirms'] == ['Q67']
-    assert DECISIONS['DEC-007']['evidence']['affirms'] == ['Q9', 'Q41']
+    assert DECISIONS['DEC-007']['evidence']['affirms'] == ['Q9']
+    assert 'open_question' not in DECISIONS['DEC-004']['evidence']
+    assert 'open_question' not in DECISIONS['DEC-007']['evidence']
+
+
+def test_amended_entries_point_to_decision():
+    amended = {r['id']: r['evidence']['amended_by'] for r in QS if r['evidence'].get('amended_by')}
+    assert amended == {'Q41': 'DEC-007', 'Q86': 'DEC-004'}
+    for q, dec in amended.items():
+        assert q in DECISIONS[dec]['evidence']['amends']
+        assert next(r for r in QS if r['id'] == q)['status'] == 'CONFIRMED_SOURCE'
     for d in DECISIONS.values():
         for q in d['evidence'].get('affirms', []) + d['evidence'].get('review', []):
             assert next(r for r in QS if r['id'] == q)['status'] == 'CONFIRMED_SOURCE', (d['id'], q)

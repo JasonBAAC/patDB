@@ -532,7 +532,8 @@
    "source": "2026_patentDB_PRD.md",
    "kind": "CONFIRMED_TABLE_v0.4",
    "line": 6668,
-   "question_line": 6332
+   "question_line": 6332,
+   "amended_by": "DEC-007"
   }
  },
  {
@@ -1117,7 +1118,8 @@
    "source": "2026_patentDB_PRD.md",
    "kind": "RECOMMENDED_FORM_ACCEPTED",
    "line": 9759,
-   "question_line": 9670
+   "question_line": 9670,
+   "amended_by": "DEC-004"
   }
  },
  {
@@ -3991,8 +3993,8 @@
  },
  {
   "id": "DEC-004",
-  "answer": "Canonical 삭제 없이 보존",
-  "answer_meaning": "Canonical 데이터는 삭제 없이 보존",
+  "answer": "Canonical 및 Raw 원본 삭제 없이 보존",
+  "answer_meaning": "Canonical 데이터와 Raw 원본 데이터는 삭제 없이 보존",
   "status": "CONFIRMED_OWNER_DECISION",
   "production_blocker": false,
   "evidence": {
@@ -4004,10 +4006,14 @@
     19070
    ],
    "review": [
+    "Q84",
+    "Q158"
+   ],
+   "conflict": "docs/22_DESIGN_RECONCILIATION.md D-6",
+   "amends": [
     "Q86"
    ],
-   "open_question": "원본(Raw) 데이터 자동 삭제 허용 여부는 이 결정에 명시되지 않음",
-   "conflict": "docs/22_DESIGN_RECONCILIATION.md D-6"
+   "amendment": "Q86-D 중 \"보존기간 만료 원본 삭제\" 제외. 임시 파일·캐시 정리와 DB·최종 산출물 보호는 유지"
   }
  },
  {
@@ -4055,7 +4061,7 @@
  {
   "id": "DEC-007",
   "answer": "Specification Column JSON 타입 통일",
-  "answer_meaning": "Specification Column은 JSON 타입으로 통일",
+  "answer_meaning": "Specification Column은 abstract를 포함해 JSON 타입으로 통일",
   "status": "CONFIRMED_OWNER_DECISION",
   "production_blocker": false,
   "evidence": {
@@ -4063,15 +4069,17 @@
    "kind": "OWNER_DECISION",
    "decided": "2026-12-24",
    "affirms": [
-    "Q9",
-    "Q41"
+    "Q9"
    ],
    "review": [
     "Q98",
     "Q148"
    ],
-   "open_question": "Q41 원문은 abstract를 String으로 두었음. abstract 포함 여부 미명시",
-   "conflict": "docs/22_DESIGN_RECONCILIATION.md D-7"
+   "conflict": "docs/22_DESIGN_RECONCILIATION.md D-7",
+   "amends": [
+    "Q41"
+   ],
+   "amendment": "Q41 원문 \"abstract는 String\" → abstract도 JSON"
   }
  }
 ]

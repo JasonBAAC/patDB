@@ -1,7 +1,7 @@
 # 요구사항 등록부
 
 근거: 승인 원문 `2026_patentDB_PRD.md` (SHA-256 `9543027…a1b2a3`). 대조 방법과 근거 유형은 `21_SOURCE_RECONCILIATION.md`, 원문 내 상충과 소유자 결정은 `22_DESIGN_RECONCILIATION.md` 참조.
-상태: CONFIRMED_SOURCE(원문 근거 확정), CONFIRMED_OWNER_DECISION(소유자 결정), CONFIRMED_TEXT(기존 확정 문구), SUPERSEDED_BY_OWNER_DECISION(소유자 결정으로 대체).
+상태: CONFIRMED_SOURCE(원문 근거 확정), CONFIRMED_OWNER_DECISION(소유자 결정), CONFIRMED_TEXT(기존 확정 문구), SUPERSEDED_BY_OWNER_DECISION(소유자 결정으로 대체). "수정 DEC-xxx"는 일부 내용이 소유자 결정으로 바뀐 항목.
 
 | ID | 응답 | 의미(원문 선택지) | 상태 | 근거 |
 |---|---|---|---|---|
@@ -45,7 +45,7 @@
 | Q38 | A | PatentDB 전용 ID | CONFIRMED_OWNER_DECISION | OWNER_DECISION 2026-12-24 |
 | Q39 | 등록일 보조 검색으로 추가 수집 |  | CONFIRMED_SOURCE | CONFIRMED_TABLE_v0.4 6666 |
 | Q40 | 저장하지 않음 |  | CONFIRMED_SOURCE | CONFIRMED_TABLE_v0.4 6667 |
-| Q41 | abstract는 String, 나머지는 JSON Object |  | CONFIRMED_SOURCE | CONFIRMED_TABLE_v0.4 6668 |
+| Q41 | abstract는 String, 나머지는 JSON Object |  | CONFIRMED_SOURCE (수정 DEC-007) | CONFIRMED_TABLE_v0.4 6668 |
 | Q42 | JSON Array |  | CONFIRMED_SOURCE | CONFIRMED_TABLE_v0.4 6669 |
 | Q43 | 국가 코드 포함 및 국가별 정규화 |  | CONFIRMED_SOURCE | CONFIRMED_TABLE_v0.4 6670 |
 | Q44 | 국가·출원번호·문헌번호·관계 유형 포함 JSON |  | CONFIRMED_SOURCE | CONFIRMED_TABLE_v0.4 6671 |
@@ -90,7 +90,7 @@
 | Q83 | E | 설정에 따라 C 또는 D 선택, 기본값 C | CONFIRMED_SOURCE | RECOMMENDED_FORM_ACCEPTED 9753 |
 | Q84 | E | 데이터 종류별 보존 정책 설정 가능 | CONFIRMED_SOURCE | RECOMMENDED_FORM_ACCEPTED 9755 |
 | Q85 | D | 경고·수집 중단 임계값을 각각 설정 가능 | CONFIRMED_SOURCE | RECOMMENDED_FORM_ACCEPTED 9757 |
-| Q86 | D | 임시 파일·캐시·보존기간 만료 원본 삭제, DB 및 최종 산출물은 보호 | CONFIRMED_SOURCE | RECOMMENDED_FORM_ACCEPTED 9759 |
+| Q86 | D | 임시 파일·캐시·보존기간 만료 원본 삭제, DB 및 최종 산출물은 보호 | CONFIRMED_SOURCE (수정 DEC-004) | RECOMMENDED_FORM_ACCEPTED 9759 |
 | Q87 | D | 수집·파싱·검증·적재·이미지 처리 상태 개별 관리 | CONFIRMED_SOURCE | RECOMMENDED_FORM_ACCEPTED 9761 |
 | Q88 | D | 구조화된 JSON 로그 + 관리 DB에 작업 요약 저장 | CONFIRMED_SOURCE | RECOMMENDED_FORM_ACCEPTED 9763 |
 | Q89 | D | 설정 가능, 기본값 30일 | CONFIRMED_SOURCE | RECOMMENDED_FORM_ACCEPTED 9765 |
@@ -310,7 +310,7 @@
 | DEC-001 | MongoDB 유지 | SQLite3·DuckDB·MongoDB 세 DB 적재 요구사항 유지 (원문 9319행 이후 누락분 포함) — 재확인 Q15·Q52·Q54 | CONFIRMED_OWNER_DECISION | OWNER_DECISION 2026-12-24 |
 | DEC-002 | 저장 단위는 Q3-C | 출원번호(applicationNumber, Primary Key) 기준 하나의 Row에 공개·등록문헌을 함께 저장 — 재확인 Q3; 대체 Q93; 영향 검토 Q82·Q135·Q136·Q137 | CONFIRMED_OWNER_DECISION | OWNER_DECISION 2026-12-24 |
 | DEC-003 | 세 DB 독립 적재 | Canonical JSON을 기준으로 SQLite3·DuckDB·MongoDB에 각각 독립적으로 적재 — 재확인 Q15; 대체 Q123; 영향 검토 Q122·Q124·Q125·Q204 | CONFIRMED_OWNER_DECISION | OWNER_DECISION 2026-12-24 |
-| DEC-004 | Canonical 삭제 없이 보존 | Canonical 데이터는 삭제 없이 보존 — 영향 검토 Q86; 미결: 원본(Raw) 데이터 자동 삭제 허용 여부는 이 결정에 명시되지 않음 | CONFIRMED_OWNER_DECISION | OWNER_DECISION 2026-12-24 |
+| DEC-004 | Canonical 및 Raw 원본 삭제 없이 보존 | Canonical 데이터와 Raw 원본 데이터는 삭제 없이 보존 — 수정 Q86; 영향 검토 Q84·Q158; Q86-D 중 "보존기간 만료 원본 삭제" 제외. 임시 파일·캐시 정리와 DB·최종 산출물 보호는 유지 | CONFIRMED_OWNER_DECISION | OWNER_DECISION 2026-12-24 |
 | DEC-005 | Linux/WSL2 운영 | 운영 환경은 Linux Server(WSL2 Ubuntu) — 재확인 Q35·Q51; 대체 Q272 | CONFIRMED_OWNER_DECISION | OWNER_DECISION 2026-12-24 |
 | DEC-006 | SQLite3·DuckDB DB 파일 분할 | SQLite3와 DuckDB는 DB 파일을 분할(기본 COUNTRY_YEAR) — 재확인 Q67; 대체 Q29 | CONFIRMED_OWNER_DECISION | OWNER_DECISION 2026-12-24 |
-| DEC-007 | Specification Column JSON 타입 통일 | Specification Column은 JSON 타입으로 통일 — 재확인 Q9·Q41; 영향 검토 Q98·Q148; 미결: Q41 원문은 abstract를 String으로 두었음. abstract 포함 여부 미명시 | CONFIRMED_OWNER_DECISION | OWNER_DECISION 2026-12-24 |
+| DEC-007 | Specification Column JSON 타입 통일 | Specification Column은 abstract를 포함해 JSON 타입으로 통일 — 재확인 Q9; 수정 Q41; 영향 검토 Q98·Q148; Q41 원문 "abstract는 String" → abstract도 JSON | CONFIRMED_OWNER_DECISION | OWNER_DECISION 2026-12-24 |
