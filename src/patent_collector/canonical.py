@@ -95,3 +95,22 @@ class CanonicalStore:
             return written
 
         return locked(self.root)
+
+
+CANONICAL_SCHEMA_VERSION = '1'  # PROPOSED: version of the canonical record layout
+
+
+def publish_current(root, store, key, job_id, minimum=10_000_000_000):
+    """Append the application's current SQLite row to canonical (DEC-003). Idempotent: an unchanged
+    payload is skipped by append(). No row yet (e.g. CPC before its document) publishes nothing.
+    raw_sha256 = document raw + the current CPC response raw when its cell is in the row (Q120)."""
+    from . import __version__
+    row = store.db.execute('SELECT raw_sha256,payload FROM document_revision WHERE document_key=? AND is_current=1', (key,)).fetchone()
+    if row is None:
+        return []
+    payload, raws = json.loads(row[1]), [row[0]]
+    if payload.get('cpc') is not None:
+        cpc = store.db.execute("SELECT raw_sha256 FROM application_dataset WHERE application_key=? AND dataset='application_cpc' AND is_current=1", (key,)).fetchone()
+        if cpc and cpc[0] not in raws: raws.append(cpc[0])
+    return CanonicalStore(root, minimum).append([dict(country=key[:2], application_number=key, payload=payload, raw_sha256=raws,
+                                                      parser_version=__version__, schema_version=CANONICAL_SCHEMA_VERSION, job_id=job_id)])

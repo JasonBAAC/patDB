@@ -11,6 +11,7 @@ from .storage import Store, application_key
 from .recovery import reconcile_assets, prepare_assets
 import sqlite3
 from . import journal
+from .canonical import CANONICAL_SCHEMA_VERSION, publish_current
 
 
 def split_dates(start: date, end: date, days=31):
@@ -52,6 +53,7 @@ def collect(root, files, year, minimum=10_000_000_000, *, asset_directory=None, 
                                 commit(store.db)
                             except BaseException:
                                 store.db.rollback(); raise
+                            publish_current(root,store,key,f'collect:{year}',minimum)
                             journal.stage(db,year,digest,"COMPLETED")
                             report['skipped']+=1; continue
                     finally: store.close()
@@ -78,6 +80,7 @@ def collect(root, files, year, minimum=10_000_000_000, *, asset_directory=None, 
                             store.db.rollback(); raise
                     else: store.put(record,body,asset_rows=rows)
                     journal.stage(db,year,digest,"DB_COMMITTED")
+                    publish_current(root,store,key,f'collect:{year}',minimum)
                 finally: store.close()
                 status,error='SUCCEEDED',None; report['succeeded']+=1
             except (CoreError,ValueError,sqlite3.Error,OSError) as exc:

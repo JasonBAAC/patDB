@@ -32,7 +32,12 @@ def ingest_cpc(root, adapter, application_number, year, minimum=10_000_000_000):
     record, manifest=adapter.fetch(application_number)
     raw=safe_path(Path(root),manifest['raw_path']).read_bytes()
     store=Store(root,'KR',year,minimum=minimum)
-    try: return store.put(record,raw)
+    try:
+        rev=store.put(record,raw)
+        from .canonical import publish_current
+        from .storage import application_key
+        publish_current(root,store,application_key(record),f'cpc:{year}',minimum)
+        return rev
     finally: store.close()
 
 def asset_manifest(record, directory):

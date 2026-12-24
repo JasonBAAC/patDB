@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from patent_collector.core import CoreError, ErrorCode
+from patent_collector.core import CoreError, ErrorCode, sha256_bytes
 from patent_collector.parser import parse_kipris
 from patent_collector.storage import Store, application_key
 
@@ -87,3 +87,22 @@ def test_store_accepts_kipris_record(tmp_path, rec):
         assert store.db.execute('SELECT document_key FROM document_revision').fetchone() == ('KR1020140022331',)
     finally:
         store.close()
+
+
+REAL = Path('tests/fixtures/kr_open_patent_1020140022331.xml')
+
+
+def test_real_kipris_sample_matches_original_facts():
+    """원문 9075~9095 표의 값 (실제 KIPRIS 응답 Byte, sha256 고정)."""
+    raw = REAL.read_bytes()
+    assert sha256_bytes(raw) == '6d390d8bf0f90594e56e95716bde4ac59280db4b4a7cfa1b8dd544763e49b574'
+    r = parse_kipris(raw)
+    assert application_key(r) == 'KR1020140022331'
+    assert (r['publication_date'], r['application_reference']['date']) == ('2015-09-03', '2014-02-26')
+    assert [c['number'] for c in r['claims']] == ['1', '2'] and r['claim_count'] == '2'
+    drawings = [a['attributes'] for a in r['assets'] if a['section'] == 'drawings']
+    assert [d['file'] for d in drawings] == [f'pat0000{i}.tif' for i in range(1, 8)]
+    assert [a['attributes']['id'] for a in r['assets'] if a['section'] == 'abstract-figure'] == ['i0008']
+    nums = [n for s in r['sections'] for n in __import__('re').findall(r'<p num="(\d{4})"', s['xml'])]
+    assert nums == [f'{i:04d}' for i in range(1, 49)]
+    assert 'num="0001a"' in r['abstract_xml'] and '�' not in r['abstract']

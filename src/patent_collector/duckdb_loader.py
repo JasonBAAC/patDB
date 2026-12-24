@@ -1,11 +1,12 @@
-"""Independent load of Canonical JSON into DuckDB (DEC-003), without going through SQLite.
+"""Independent loads of Canonical JSON into DuckDB and SQLite3 (DEC-003); neither goes through the other.
 
 Confirmed basis: Canonical JSON is the load source (Q15-F, DEC-003); SQLite3/DuckDB files split by
 COUNTRY_YEAR (Q67, DEC-006); partition year = document publication year (Q127-D), taken from
 payload['publication_date']; unknown year goes to UNKNOWN (Q131-D); a row that moves partition is
 logically deleted in the old one (Q143-D); canonical data is only read (DEC-004).
 
-PROPOSED: table application_current, full scan of canonical per run, per-partition transactions
+PROPOSED: table application_current (same layout in both DBs; in SQLite it lives in the
+same partition file as the collection tables), file names db/<backend>/<COUNTRY>/<YYYY|UNKNOWN>.<ext>, full scan of canonical per run, per-partition transactions
 (a crash between partitions can leave a row current in two partitions until the next run).
 """
 import json
@@ -28,21 +29,49 @@ def partition_of(record):
     return m.group(1) if m else 'UNKNOWN'
 
 
-def _read(path):
-    import duckdb
-    with duckdb.connect(str(path), read_only=True) as db:
+class _Backend:
+    def __init__(self, name):
+        self.name, self.ext = name, {'duckdb': 'duckdb', 'sqlite': 'sqlite'}[name]
+
+    def connect(self, path, read_only=False):
+        if self.name == 'duckdb':
+            import duckdb
+            return duckdb.connect(str(path), read_only=read_only)
+        import sqlite3
+        db = sqlite3.connect(path.resolve().as_uri() + ('?mode=ro' if read_only else ''), uri=True, isolation_level=None)
+        return db
+
+    def close(self, db): db.close()
+
+    def missing_table(self):
+        if self.name == 'duckdb':
+            import duckdb
+            return duckdb.CatalogException
+        import sqlite3
+        return sqlite3.OperationalError
+
+    def rows(self, db):
+        return {a: (rev, sha, bool(cur)) for a, rev, sha, cur in
+                db.execute('SELECT application_number,revision,payload_sha256,is_current FROM application_current').fetchall()}
+
+
+def _read(backend, path):
+    db = backend.connect(path, read_only=True)
+    try:
         _check_key_scheme(db)
         try:
-            return {a: (rev, sha, cur) for a, rev, sha, cur in
-                    db.execute('SELECT application_number,revision,payload_sha256,is_current FROM application_current').fetchall()}
-        except duckdb.CatalogException:
+            return backend.rows(db)
+        except backend.missing_table():
             return {}
+    finally:
+        backend.close(db)
 
 
-def load_duckdb(root, country, minimum=10_000_000_000):
+def _load(root, country, backend, minimum):
     if not isinstance(country, str) or not re.fullmatch('[A-Z]{2}', country):
         raise ValueError('Invalid country')
-    import duckdb
+    backend = _Backend(backend)
+    backend.missing_table()  # import check before taking the lock
 
     @writer
     def locked(root):
@@ -51,29 +80,30 @@ def load_duckdb(root, country, minimum=10_000_000_000):
             if r['application_number'] not in latest or r['revision'] > latest[r['application_number']]['revision']:
                 latest[r['application_number']] = r
         target = {a: partition_of(r) for a, r in latest.items()}
-        directory = safe_path(root, f'db/duckdb/{country}')
-        existing = {p.stem: p for p in directory.glob('*.duckdb') if PART.fullmatch(p.stem)} if directory.exists() else {}
+        directory = safe_path(root, f'db/{backend.name}/{country}')
+        existing = {p.stem: p for p in directory.glob(f'*.{backend.ext}') if PART.fullmatch(p.stem)} if directory.exists() else {}
         # Validate every existing partition before writing anything.
         for part, path in existing.items():
-            for app, (rev, _, _) in _read(path).items():
+            for app, (rev, _, _) in _read(backend, path).items():
                 if app not in latest:
                     raise ValueError(f'Application not in canonical: {app}')
                 if rev > latest[app]['revision']:
                     raise ValueError(f'Partition ahead of canonical: {app}')
         report = dict(inserted=0, updated=0, unchanged=0, retired=0, partitions=sorted(set(target.values())))
         for part in sorted(set(existing) | set(target.values())):
-            path = directory / f'{part}.duckdb'
+            path = directory / f'{part}.{backend.ext}'
             require_space(directory, minimum)
             directory.mkdir(parents=True, exist_ok=True)
-            with duckdb.connect(str(path)) as db:
+            db = backend.connect(path)
+            try:
+                _check_key_scheme(db)
                 db.execute(DDL)
                 db.execute('CREATE TABLE IF NOT EXISTS store_meta(key VARCHAR PRIMARY KEY, value VARCHAR NOT NULL)')
                 db.execute('BEGIN TRANSACTION')
                 try:
                     if db.execute("SELECT 1 FROM store_meta WHERE key='key_scheme'").fetchone() is None:
                         db.execute("INSERT INTO store_meta VALUES ('key_scheme',?)", [KEY_SCHEME])
-                    current = {a: (rev, sha, cur) for a, rev, sha, cur in
-                               db.execute('SELECT application_number,revision,payload_sha256,is_current FROM application_current').fetchall()}
+                    current = backend.rows(db)
                     for app, r in latest.items():
                         if target[app] != part:
                             continue
@@ -92,6 +122,16 @@ def load_duckdb(root, country, minimum=10_000_000_000):
                     db.execute('COMMIT')
                 except BaseException:
                     db.execute('ROLLBACK'); raise
+            finally:
+                backend.close(db)
         return report
 
     return locked(Path(root).resolve())
+
+
+def load_duckdb(root, country, minimum=10_000_000_000):
+    return _load(root, country, 'duckdb', minimum)
+
+
+def load_sqlite(root, country, minimum=10_000_000_000):
+    return _load(root, country, 'sqlite', minimum)

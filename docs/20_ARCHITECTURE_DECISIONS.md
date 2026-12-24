@@ -9,7 +9,8 @@
 | HTTPX | PROPOSED | 원문은 `respx`(HTTPX Mock)만 명시 (15630) |
 | SHA-256 | 확정 | Q151-D, Q154-D |
 | 세 DB(SQLite3·DuckDB·MongoDB) 독립 적재 | 확정 | Q15-F, DEC-001, DEC-003 |
-| SQLite outbox → DuckDB 증분 동기화 | 재검토 | Q123-B 대체(DEC-003). 기존 `sync_partition`은 유지, 신규 경로는 `load_duckdb` |
+| SQLite outbox → DuckDB 증분 동기화 | 재검토 | Q123-B 대체(DEC-003). 기존 `sync_partition`은 유지(미삭제), 신규 경로는 `load_duckdb`·`load_sqlite` |
+| Canonical 기록 시점: SQLite 수집 테이블 Commit 뒤 현재 Row 기록, job_id `collect:<연도>`·`cpc:<연도>`, parser_version=패키지 버전, schema_version `1` | PROPOSED | 원문 근거 없음 |
 | DuckDB `application_current` 테이블, 전체 스캔, 분할별 트랜잭션 | PROPOSED | 원문 근거 없음 |
 | SQLite3·DuckDB COUNTRY_YEAR 분할 | 확정 | Q67, DEC-006 |
 | 출원번호 PK 단일 Row 저장, 키 형식 `US18123456` | 확정 | Q3-C, DEC-002, DEC-008 |
