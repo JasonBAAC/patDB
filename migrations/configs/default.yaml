@@ -1,0 +1,6 @@
+production_enabled: false
+partition_mode: COUNTRY_YEAR
+partition_year_basis: null
+min_free_bytes: 10000000000
+uspto_documents_weekly_limit: 1200000
+quota_reset: null

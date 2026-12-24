@@ -1,0 +1,37 @@
+[
+  {
+    "id": "REG-US-FIELD",
+    "expected": "earliestPublicationDate",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "REG-KR-CPC",
+    "expected": "8 CPC in original order",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "REG-US-001",
+    "expected": "27 claims",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "REG-US-002",
+    "expected": "independent 1,16",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "DISK-001",
+    "expected": "safe free space",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "UT-DB-004",
+    "expected": "COUNTRY_YEAR both engines",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QT-001",
+    "expected": "weekly group limit 1200000",
+    "status": "NOT_RUN"
+  }
+]

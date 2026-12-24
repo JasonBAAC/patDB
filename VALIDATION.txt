@@ -1,0 +1,29 @@
+Phase 4.44: targeted tests 30 passed; compileall passed; full regression incomplete. See reports/PHASE444.md.
+
+Phase 4.45: 33 targeted tests passed; 177 collected; full regression interrupted. Production blocked.
+
+Phase 4.46: targeted 37 passed; full JUnit 176 passed / 5 skipped; shell exit unconfirmed; production blocked.
+
+Phase 4.47: see reports/regression-targeted-447.log and reports/PHASE447.md.
+
+Phase 4.48: targeted 32 passed; disjoint regression batches 182 passed, 5 skipped, exit 0 each; full single run interrupted.
+
+Phase 4.49: 20 targeted passed; 190 collected; full exit unconfirmed; DuckDB unavailable.
+
+Phase 4.50: targeted 24 passed, exit 0; 194 collected; earlier full run timed out.
+
+Phase 4.51: 29 targeted PASS, exit 0; 199 collected; full regression unconfirmed.
+
+Phase 4.52: targeted 33 passed, full run timed out; production blocked.
+
+Phase 4.53: targeted results in reports/regression-targeted-453.log; full run timed out before final version; DuckDB unavailable.
+
+Phase 4.54: 46 targeted passed; 212 collected; full run timed out.
+
+Phase 4.55: 51 targeted PASS, 217 collected; isolated regression incomplete; Production BLOCKED.
+
+Phase 4.56: targeted 17 passed; full 215 passed, 5 skipped, exit 0.
+
+Phase 4.57: operation-ID terminal retries and cursor integration tests; 9 targeted passed; full regression timed out; Production BLOCKED. See reports/PHASE457.md.
+
+Phase 4.58: see reports/regression-targeted-458.log and reports/collection-458.log. Full run timed out; production blocked.

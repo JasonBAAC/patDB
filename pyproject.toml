@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "patent-collector"
+version = "0.58.0"
+requires-python = ">=3.11"
+dependencies = ["PyYAML>=6,<7", "jsonschema>=4,<5"]
+[project.optional-dependencies]
+dev = ["pytest>=8,<10", "pytest-timeout>=2.3,<3"]
+storage = ["duckdb>=1.1,<2"]
+[project.scripts]
+patent-collector = "patent_collector.cli:main"
+[tool.setuptools.packages.find]
+where = ["src"]
+[tool.setuptools.package-data]
+patent_collector = ["resources/*"]
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests/unit"]

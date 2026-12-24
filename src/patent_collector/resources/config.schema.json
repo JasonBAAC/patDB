@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "production_enabled",
+    "partition_mode",
+    "partition_year_basis",
+    "min_free_bytes",
+    "uspto_documents_weekly_limit",
+    "quota_reset"
+  ],
+  "properties": {
+    "production_enabled": {
+      "const": false
+    },
+    "partition_mode": {
+      "const": "COUNTRY_YEAR"
+    },
+    "partition_year_basis": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "min_free_bytes": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "uspto_documents_weekly_limit": {
+      "const": 1200000
+    },
+    "quota_reset": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}

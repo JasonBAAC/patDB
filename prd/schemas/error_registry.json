@@ -1,0 +1,16 @@
+{
+  "0": "success",
+  "2": "input",
+  "3": "config",
+  "4": "auth",
+  "5": "api",
+  "6": "quota",
+  "7": "disk",
+  "8": "validation",
+  "9": "db",
+  "10": "partial",
+  "11": "interrupted",
+  "12": "gate",
+  "13": "recovery",
+  "14": "sync"
+}

@@ -1,0 +1,5 @@
+# Phase 4.43 — Pagination Performance & Validation Recovery
+
+Transactional per-table generation triggers replace full logical hashing on initialized journals. Legacy read-only journals retain hashing. Ordinary external SQL INSERT/UPDATE/DELETE is detected, rollback does not invalidate cursors. Schema changes conservatively invalidate generation cursors. Existing hash cursors must restart after writer initialization. Subsequent-page query includes an upper bound on updated. No PRD changes.
+
+Trust boundary: privileged SQL that modifies generation metadata/triggers, database replacement or restoration can bypass change detection; this is not an adversarial database integrity mechanism. Cursor TTL and explicit envelope version migration deferred. NULL validation may still scan rows. Benchmark is single-run synthetic operations only, deep OFFSET versus early cursor is not a matched-depth comparison; WAL size is sampled, not peak. Checkpoint benchmark and process-tree verification deferred. Production remains disabled.

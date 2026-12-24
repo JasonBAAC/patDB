@@ -1,0 +1,9 @@
+...............................................................s........ [ 39%]
+............................s......s.................................... [ 79%]
+..................ss.................                                    [100%]
+=========================== short test summary info ============================
+SKIPPED [1] tests/unit/test_mirror_assets.py:17: could not import 'duckdb': No module named 'duckdb'
+SKIPPED [1] tests/unit/test_parser_storage.py:17: could not import 'duckdb': No module named 'duckdb'
+SKIPPED [1] tests/unit/test_pipeline.py:45: could not import 'duckdb': No module named 'duckdb'
+SKIPPED [2] tests/unit/test_revision_recovery.py:49: could not import 'duckdb': No module named 'duckdb'
+176 passed, 5 skipped in 31.04s

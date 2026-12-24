@@ -1,0 +1,29 @@
+{
+  "scope": "synthetic SQLite fixtures; net logical bytes only, not peak or allocated bytes",
+  "cases": [
+    {
+      "asset_bytes": 5,
+      "estimated_total_bytes": 136253,
+      "net_growth_bytes": 5,
+      "file_deltas": {
+        "recovery/assets/eaf16bc07968e013f3f94ab1342472434a39fc3475f11cf341a6c3965974f8e9": 5
+      }
+    },
+    {
+      "asset_bytes": 65536,
+      "estimated_total_bytes": 201800,
+      "net_growth_bytes": 65536,
+      "file_deltas": {
+        "recovery/assets/1f8745f0d2d1387ec1af2211a3cf417b2e9e885e853472649c1d979d0e9370e3": 65536
+      }
+    },
+    {
+      "asset_bytes": 1048576,
+      "estimated_total_bytes": 1184848,
+      "net_growth_bytes": 1048576,
+      "file_deltas": {
+        "recovery/assets/8f990ba0b577b51cf009ea049368c16bbda1b21e1b93be07a824758bb253c39b": 1048576
+      }
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+# Phase 4.46 — Restore Integrity & Regression Recovery
+
+- Explicit offline post-restore epoch rotation: `patent-collector rotate-journal-epochs --workspace PATH --offline-confirmed`. Stop all readers/writers before restoring, rotate before restarting. The command does not restore files or enforce process quiescence. Legacy or damaged generation metadata is rejected; both tables are validated before atomic rotation. External restores without rotation remain unsafe for old cursors.
+- Pagination checks file identity before opening, during snapshot acquisition and after query. This narrows but does not eliminate races (ABA replacement, same-inode writes, symlink changes).
+- Four new tests: both cursor scopes after SQLite backup restore, atomic rejection of malformed epoch, missing DB no-create. Targeted: 37 passed. Full pytest summary and JUnit: 176 passed, 5 skipped (DuckDB absent), zero failures/errors; shell exit not captured due to tool timeout. Production remains blocked.
+- Benchmark: 100k rows per scenario, 90k offset, 100 rows, 30 repeats, distinct and tied timestamps. Both paths open read-only connection and validate generation and NULL keys; cursor additionally signs/verifies and checks identity. Not strictly identical scope. All result rows compared. P99 is sample maximum.
+- Remaining: enforced offline restore coordination, race tests, legacy migration tests, broader metadata corruption, process-tree descendant verification, WAL peak, isolated regression, DuckDB, Windows and live APIs. No PRD changes.

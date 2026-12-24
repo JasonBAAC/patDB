@@ -1,0 +1,5 @@
+# Phase 4.10 / v0.10.0 — partial stabilization
+
+Implemented offline partition audit (missing/unindexed/mismatched/corrupt assets), application reference reporting, explicit revision backfill with source hash verification, and checkpoint replay failure isolation. Audit CLI: `patent-collector audit-partition --workspace workspace US 2026` (exit 10 on findings). Backfill is a Python API (`stabilize.replay_revision`), not automatic. Audit opens Store and may initialize schema; it is not strictly read-only. Corrupt blobs are reported, not overwritten. Application relations are derived per partition, not persisted or normalized across countries. Existing PRD retained unchanged.
+
+STB-002/005/009/012/015 partially implemented. STB-001/003/004/006/007/008/010/011/013/014/016/017 remain open or unverified. No live API, Windows or 50GB SSD validation. DuckDB unavailable; two tests skipped. Production remains disabled; not a release candidate. No automatic deletion or repair. Existing storage minimum retained. Next: atomic revision/asset commit and durable recovery, then CPC worker and lease fencing.

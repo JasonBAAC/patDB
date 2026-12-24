@@ -1,0 +1,6 @@
+# Phase 4.49 - Lock identity integrity (partial)
+Atomic non-truncating lock bootstrap; existing lock opened without implicit creation. Reject nonregular lock files and compare device/inode before and after lock acquisition and at normal guard exit. Direct OperationJournal start/finish check identity before mutation. Three new tests cover deletion, replacement and initialization failure cleanup. Targeted: 20 passed. Collection: 190. Full and split runs reached 100% progress but timed out without summary/exit code; not certified. DuckDB import unavailable. Production remains disabled.
+
+Limitations: path identity checks are advisory and subject to TOCTOU, inode reuse and cross-process replacement before acquisition; exit detection cannot undo committed writes. No persistent identity anchor. External RevisionJournal connections, transactional restore/rollback, legacy migration, Windows ACL, process-tree termination, WAL peak and benchmarks remain pending. No live API calls. Existing PRD unchanged. Atomic bootstrap uses mode 0600 on POSIX; Windows semantics unverified.
+
+Next: stable lock anchor and restore protocol with staged validation, rollback and crash recovery; validate on Windows and resolve dependency and regression gates.

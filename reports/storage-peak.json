@@ -1,0 +1,71 @@
+{
+  "scope": "workspace logical bytes; 1ms requested sampling; transient files may be missed; external temp excluded",
+  "cases": [
+    {
+      "asset_bytes": 65536,
+      "before": {
+        "total": 211200,
+        "wal": 0,
+        "journal": 0,
+        "other": 211200
+      },
+      "after": {
+        "total": 276736,
+        "wal": 0,
+        "journal": 0,
+        "other": 276736
+      },
+      "sampled_peak": {
+        "total": 290072,
+        "wal": 0,
+        "journal": 13336,
+        "other": 276736
+      },
+      "samples": 6
+    },
+    {
+      "asset_bytes": 1048576,
+      "before": {
+        "total": 2177280,
+        "wal": 0,
+        "journal": 0,
+        "other": 2177280
+      },
+      "after": {
+        "total": 3225856,
+        "wal": 0,
+        "journal": 0,
+        "other": 3225856
+      },
+      "sampled_peak": {
+        "total": 3239192,
+        "wal": 0,
+        "journal": 13336,
+        "other": 3225856
+      },
+      "samples": 11
+    },
+    {
+      "asset_bytes": 8388608,
+      "before": {
+        "total": 16857344,
+        "wal": 0,
+        "journal": 0,
+        "other": 16857344
+      },
+      "after": {
+        "total": 25245952,
+        "wal": 0,
+        "journal": 0,
+        "other": 25245952
+      },
+      "sampled_peak": {
+        "total": 25259288,
+        "wal": 0,
+        "journal": 13336,
+        "other": 25245952
+      },
+      "samples": 35
+    }
+  ]
+}

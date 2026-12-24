@@ -1,0 +1,15 @@
+tasks:
+  - id: WBS-001
+    title: Repository initialization
+    status: READY
+  - id: WBS-002
+    title: Development environment
+    status: BACKLOG
+    dependencies: [WBS-001]
+  - id: FINAL-001
+    title: Recover approved requirements
+    status: BLOCKED
+  - id: WBS-003-056
+    title: Remaining WBS (see previous Phase 3.8)
+    status: BACKLOG
+    note: Individual task definitions pending consolidation

@@ -1,0 +1,5 @@
+# Phase 4.47 — Restore Coordination & Dependency Validation
+
+Added a cooperative SQLite rollback-journal shared/exclusive guard around pagination, journal reporting, tracked mirror operations and explicit epoch rotation. Contention fails immediately. Missing journal reads do not create files. The guard creates a separate lock database for existing journals; read-only filesystem support is not established. Direct OperationJournal/RevisionJournal users and external restore tools bypass this guard. Actual restore remains offline and is not automatically coordinated. Do not replace the lock file. Production remains blocked.
+
+DuckDB installation failed (no distribution available). Initial full regression: 176 passed, 5 skipped, 2 failed (missing-journal read side effect); corrected the missing-journal check. Final full run interrupted without exit result; initial XML retained separately. Targeted results are in regression-targeted-447.log. No Windows, live API, WAL peak, process tree or legacy migration validation completed. Existing PRD unchanged.

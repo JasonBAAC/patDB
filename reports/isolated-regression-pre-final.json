@@ -1,0 +1,86 @@
+{
+  "fingerprint": "7bac2cf659b2ac43aff12d3a9a3f8d8880711be829ad8f648bea3bf6bc7f757a",
+  "groups": [
+    {
+      "module": "test_api.py",
+      "stats": {
+        "tests": 11,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "returncode": 0,
+      "output": "...........                                                              [100%]\n============================= slowest 10 durations =============================\n0.03s setup    tests/unit/test_api.py::test_cpc\n0.01s call     tests/unit/test_api.py::test_pages\n0.01s call     tests/unit/test_api.py::test_retry_success\n0.01s call     tests/unit/test_api.py::test_cpc\n0.01s call     tests/unit/test_api.py::test_retry_quota\n\n(5 durations < 0.005s hidden.  Use -vv to show these durations.)\n11 passed in 0.13s\n",
+      "seconds": 3.59
+    },
+    {
+      "module": "test_asset_crash.py",
+      "stats": {
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "returncode": 0,
+      "output": "...                                                                      [100%]\n============================= slowest 10 durations =============================\n1.45s call     tests/unit/test_asset_crash.py::test_asset_publication_crash[after]\n1.41s call     tests/unit/test_asset_crash.py::test_asset_publication_crash[before]\n1.18s call     tests/unit/test_asset_crash.py::test_migration_snapshot_crash\n0.05s setup    tests/unit/test_asset_crash.py::test_asset_publication_crash[before]\n\n(5 durations < 0.005s hidden.  Use -vv to show these durations.)\n3 passed in 4.16s\n",
+      "seconds": 7.84
+    },
+    {
+      "module": "test_asset_intent.py",
+      "stats": {
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "returncode": 0,
+      "output": "...                                                                      [100%]\n============================= slowest 10 durations =============================\n1.06s call     tests/unit/test_asset_intent.py::test_intent_crash[before]\n0.75s call     tests/unit/test_asset_intent.py::test_intent_crash[after]\n0.04s setup    tests/unit/test_asset_intent.py::test_intent_crash[before]\n0.01s call     tests/unit/test_asset_intent.py::test_inventory_pending_reference\n\n(5 durations < 0.005s hidden.  Use -vv to show these durations.)\n3 passed in 1.90s\n",
+      "seconds": 5.02
+    },
+    {
+      "module": "test_cli.py",
+      "stats": {
+        "tests": 11,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "returncode": 0,
+      "output": "...........                                                              [100%]\n============================= slowest 10 durations =============================\n0.03s setup    tests/unit/test_cli.py::test_version\n0.01s call     tests/unit/test_cli.py::test_doctor\n0.01s call     tests/unit/test_cli.py::test_production\n0.01s call     tests/unit/test_cli.py::test_init\n0.01s call     tests/unit/test_cli.py::test_invalid[]\n0.01s call     tests/unit/test_cli.py::test_show\n0.01s call     tests/unit/test_cli.py::test_invalid[[]]\n0.01s call     tests/unit/test_cli.py::test_validate\n0.01s call     tests/unit/test_cli.py::test_invalid[production_enabled: true]\n\n(1 durations < 0.005s hidden.  Use -vv to show these durations.)\n11 passed in 1.49s\n",
+      "seconds": 5.4
+    },
+    {
+      "module": "test_commit_crash.py",
+      "stats": {
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "returncode": 0,
+      "output": "...                                                                      [100%]\n============================= slowest 10 durations =============================\n1.41s call     tests/unit/test_commit_crash.py::test_process_death_at_revision_commit[before]\n1.10s call     tests/unit/test_commit_crash.py::test_process_death_at_revision_commit[after]\n0.03s setup    tests/unit/test_commit_crash.py::test_process_death_at_revision_commit[before]\n0.02s call     tests/unit/test_commit_crash.py::test_barrier_blocks_transfer\n\n(5 durations < 0.005s hidden.  Use -vv to show these durations.)\n3 passed in 2.61s\n",
+      "seconds": 5.76
+    },
+    {
+      "module": "test_core.py",
+      "stats": {
+        "tests": 10,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "returncode": 0,
+      "output": "..........                                                               [100%]\n============================= slowest 10 durations =============================\n0.04s setup    tests/unit/test_core.py::test_identifier\n0.01s call     tests/unit/test_core.py::test_storage\n\n(8 durations < 0.005s hidden.  Use -vv to show these durations.)\n10 passed in 0.11s\n",
+      "seconds": 3.5
+    }
+  ],
+  "stats": {
+    "tests": 41,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "complete": false,
+  "isolated_tests_passed": false,
+  "production_enabled": false
+}

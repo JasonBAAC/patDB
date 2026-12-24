@@ -1,0 +1,5 @@
+# Phase 4.57 — Restore Finalization & Idempotent Recovery
+
+Optional operation_id (the restore-prepared directory basename) binds restore, cancel and rollback requests to an operation. Under the existing recovery lock, a matching active operation resumes; with no active operation, archived outcome and retained snapshot hashes are checked and the historical directory is returned without changing the live database. Conflicting active IDs or outcomes are rejected. Legacy calls without IDs retain prior behavior. Receipts are not cryptographically authenticated and do not attest current live database contents. External file tampering and power-loss durability remain outside verified scope.
+
+Nine new tests cover three terminal retries after subsequent writes, wrong active ID, cancellation receipt tampering, and Operations/Checkpoints cursor invalidation after restore and rollback. Targeted: 9 passed. Full run timed out; no final exit code. Automatic rollback, missing live DB recovery, archive-boundary crash tests, legacy migration, Windows, WAL peak and live API validation remain open. Production remains blocked.

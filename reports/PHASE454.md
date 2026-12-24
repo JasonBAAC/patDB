@@ -1,0 +1,5 @@
+# Phase 4.54 — Cancellation Crash Safety & Commit Preparation
+
+CANCEL_PENDING persists the prior state before writing an atomic cancellation receipt. Retry validates the original baseline and snapshots again, then archives the active intent. A subprocess exits abruptly immediately before archive rename; retry succeeds. No database replacement is performed. COMMIT_PENDING is a developer-only intent, with schema, snapshot hash, live fingerprint and sidecar checks; it cannot yet be cancelled or executed. Use disposable workspaces only. Legacy intents without baseline remain blocked. External clients must be stopped; TOCTOU, power loss, Windows durability, post-archive retry and full recovery remain unverified. No PRD changes. Production remains blocked.
+
+Validation: 46 targeted passed, 212 collected; full run timed out, no final exit code. See logs. DuckDB import checked separately. Next: commit abort/recovery, durable archive completion, actual replacement and epoch rotation, full regression.

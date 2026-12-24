@@ -1,0 +1,1814 @@
+[
+  {
+    "id": "Q1",
+    "answer": null,
+    "status": "SOURCE_MISSING",
+    "production_blocker": true
+  },
+  {
+    "id": "Q2",
+    "answer": null,
+    "status": "SOURCE_MISSING",
+    "production_blocker": true
+  },
+  {
+    "id": "Q3",
+    "answer": null,
+    "status": "SOURCE_MISSING",
+    "production_blocker": true
+  },
+  {
+    "id": "Q4",
+    "answer": null,
+    "status": "SOURCE_MISSING",
+    "production_blocker": true
+  },
+  {
+    "id": "Q5",
+    "answer": null,
+    "status": "SOURCE_MISSING",
+    "production_blocker": true
+  },
+  {
+    "id": "Q6",
+    "answer": null,
+    "status": "SOURCE_MISSING",
+    "production_blocker": true
+  },
+  {
+    "id": "Q7",
+    "answer": null,
+    "status": "SOURCE_MISSING",
+    "production_blocker": true
+  },
+  {
+    "id": "Q8",
+    "answer": null,
+    "status": "SOURCE_MISSING",
+    "production_blocker": true
+  },
+  {
+    "id": "Q9",
+    "answer": null,
+    "status": "SOURCE_MISSING",
+    "production_blocker": true
+  },
+  {
+    "id": "Q10",
+    "answer": null,
+    "status": "SOURCE_MISSING",
+    "production_blocker": true
+  },
+  {
+    "id": "Q11",
+    "answer": null,
+    "status": "SOURCE_MISSING",
+    "production_blocker": true
+  },
+  {
+    "id": "Q12",
+    "answer": null,
+    "status": "SOURCE_MISSING",
+    "production_blocker": true
+  },
+  {
+    "id": "Q13",
+    "answer": null,
+    "status": "SOURCE_MISSING",
+    "production_blocker": true
+  },
+  {
+    "id": "Q14",
+    "answer": null,
+    "status": "SOURCE_MISSING",
+    "production_blocker": true
+  },
+  {
+    "id": "Q15",
+    "answer": null,
+    "status": "SOURCE_MISSING",
+    "production_blocker": true
+  },
+  {
+    "id": "Q16",
+    "answer": null,
+    "status": "SOURCE_MISSING",
+    "production_blocker": true
+  },
+  {
+    "id": "Q17",
+    "answer": null,
+    "status": "SOURCE_MISSING",
+    "production_blocker": true
+  },
+  {
+    "id": "Q18",
+    "answer": null,
+    "status": "SOURCE_MISSING",
+    "production_blocker": true
+  },
+  {
+    "id": "Q19",
+    "answer": null,
+    "status": "SOURCE_MISSING",
+    "production_blocker": true
+  },
+  {
+    "id": "Q20",
+    "answer": null,
+    "status": "SOURCE_MISSING",
+    "production_blocker": true
+  },
+  {
+    "id": "Q21",
+    "answer": null,
+    "status": "SOURCE_MISSING",
+    "production_blocker": true
+  },
+  {
+    "id": "Q22",
+    "answer": null,
+    "status": "SOURCE_MISSING",
+    "production_blocker": true
+  },
+  {
+    "id": "Q23",
+    "answer": null,
+    "status": "SOURCE_MISSING",
+    "production_blocker": true
+  },
+  {
+    "id": "Q24",
+    "answer": null,
+    "status": "SOURCE_MISSING",
+    "production_blocker": true
+  },
+  {
+    "id": "Q25",
+    "answer": null,
+    "status": "SOURCE_MISSING",
+    "production_blocker": true
+  },
+  {
+    "id": "Q26",
+    "answer": null,
+    "status": "SOURCE_MISSING",
+    "production_blocker": true
+  },
+  {
+    "id": "Q27",
+    "answer": null,
+    "status": "SOURCE_MISSING",
+    "production_blocker": true
+  },
+  {
+    "id": "Q28",
+    "answer": null,
+    "status": "SOURCE_MISSING",
+    "production_blocker": true
+  },
+  {
+    "id": "Q29",
+    "answer": null,
+    "status": "SOURCE_MISSING",
+    "production_blocker": true
+  },
+  {
+    "id": "Q30",
+    "answer": null,
+    "status": "SOURCE_MISSING",
+    "production_blocker": true
+  },
+  {
+    "id": "Q31",
+    "answer": null,
+    "status": "SOURCE_MISSING",
+    "production_blocker": true
+  },
+  {
+    "id": "Q32",
+    "answer": null,
+    "status": "SOURCE_MISSING",
+    "production_blocker": true
+  },
+  {
+    "id": "Q33",
+    "answer": null,
+    "status": "SOURCE_MISSING",
+    "production_blocker": true
+  },
+  {
+    "id": "Q34",
+    "answer": null,
+    "status": "SOURCE_MISSING",
+    "production_blocker": true
+  },
+  {
+    "id": "Q35",
+    "answer": null,
+    "status": "SOURCE_MISSING",
+    "production_blocker": true
+  },
+  {
+    "id": "Q36",
+    "answer": null,
+    "status": "SOURCE_MISSING",
+    "production_blocker": true
+  },
+  {
+    "id": "Q37",
+    "answer": null,
+    "status": "SOURCE_MISSING",
+    "production_blocker": true
+  },
+  {
+    "id": "Q38",
+    "answer": null,
+    "status": "SOURCE_MISSING",
+    "production_blocker": true
+  },
+  {
+    "id": "Q39",
+    "answer": null,
+    "status": "SOURCE_MISSING",
+    "production_blocker": true
+  },
+  {
+    "id": "Q40",
+    "answer": null,
+    "status": "SOURCE_MISSING",
+    "production_blocker": true
+  },
+  {
+    "id": "Q41",
+    "answer": null,
+    "status": "SOURCE_MISSING",
+    "production_blocker": true
+  },
+  {
+    "id": "Q42",
+    "answer": null,
+    "status": "SOURCE_MISSING",
+    "production_blocker": true
+  },
+  {
+    "id": "Q43",
+    "answer": null,
+    "status": "SOURCE_MISSING",
+    "production_blocker": true
+  },
+  {
+    "id": "Q44",
+    "answer": null,
+    "status": "SOURCE_MISSING",
+    "production_blocker": true
+  },
+  {
+    "id": "Q45",
+    "answer": null,
+    "status": "SOURCE_MISSING",
+    "production_blocker": true
+  },
+  {
+    "id": "Q46",
+    "answer": null,
+    "status": "SOURCE_MISSING",
+    "production_blocker": true
+  },
+  {
+    "id": "Q47",
+    "answer": null,
+    "status": "SOURCE_MISSING",
+    "production_blocker": true
+  },
+  {
+    "id": "Q48",
+    "answer": null,
+    "status": "SOURCE_MISSING",
+    "production_blocker": true
+  },
+  {
+    "id": "Q49",
+    "answer": null,
+    "status": "SOURCE_MISSING",
+    "production_blocker": true
+  },
+  {
+    "id": "Q50",
+    "answer": null,
+    "status": "SOURCE_MISSING",
+    "production_blocker": true
+  },
+  {
+    "id": "Q51",
+    "answer": null,
+    "status": "SOURCE_MISSING",
+    "production_blocker": true
+  },
+  {
+    "id": "Q52",
+    "answer": null,
+    "status": "SOURCE_MISSING",
+    "production_blocker": true
+  },
+  {
+    "id": "Q53",
+    "answer": null,
+    "status": "SOURCE_MISSING",
+    "production_blocker": true
+  },
+  {
+    "id": "Q54",
+    "answer": null,
+    "status": "SOURCE_MISSING",
+    "production_blocker": true
+  },
+  {
+    "id": "Q55",
+    "answer": null,
+    "status": "SOURCE_MISSING",
+    "production_blocker": true
+  },
+  {
+    "id": "Q56",
+    "answer": null,
+    "status": "SOURCE_MISSING",
+    "production_blocker": true
+  },
+  {
+    "id": "Q57",
+    "answer": "B",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q58",
+    "answer": "A",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q59",
+    "answer": "C",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q60",
+    "answer": "A",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q61",
+    "answer": "D",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q62",
+    "answer": "A",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q63",
+    "answer": "C",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q64",
+    "answer": "D",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q65",
+    "answer": "A",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q66",
+    "answer": "SSD 여유 50GB",
+    "status": "CONFIRMED_TEXT",
+    "production_blocker": false
+  },
+  {
+    "id": "Q67",
+    "answer": "SQLite3 및 DuckDB COUNTRY_YEAR",
+    "status": "CONFIRMED_TEXT",
+    "production_blocker": false
+  },
+  {
+    "id": "Q68",
+    "answer": "B",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q69",
+    "answer": "D",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q70",
+    "answer": "D",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q71",
+    "answer": "Patent File Wrapper Documents API 주간 합산 1200000",
+    "status": "CONFIRMED_TEXT",
+    "production_blocker": false
+  },
+  {
+    "id": "Q72",
+    "answer": "B",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q73",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q74",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q75",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q76",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q77",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q78",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q79",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q80",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q81",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q82",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q83",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q84",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q85",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q86",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q87",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q88",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q89",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q90",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q91",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q92",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q93",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q94",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q95",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q96",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q97",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q98",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q99",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q100",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q101",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q102",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q103",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q104",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q105",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q106",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q107",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q108",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q109",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q110",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q111",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q112",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q113",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q114",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q115",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q116",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q117",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q118",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q119",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q120",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q121",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q122",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q123",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q124",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q125",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q126",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q127",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q128",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q129",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q130",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q131",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q132",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q133",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q134",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q135",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q136",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q137",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q138",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q139",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q140",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q141",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q142",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q143",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q144",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q145",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q146",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q147",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q148",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q149",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q150",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q151",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q152",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q153",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q154",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q155",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q156",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q157",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q158",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q159",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q160",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q161",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q162",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q163",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q164",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q165",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q166",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q167",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q168",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q169",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q170",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q171",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q172",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q173",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q174",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q175",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q176",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q177",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q178",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q179",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q180",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q181",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q182",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q183",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q184",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q185",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q186",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q187",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q188",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q189",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q190",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q191",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q192",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q193",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q194",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q195",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q196",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q197",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q198",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q199",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q200",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q201",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q202",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q203",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q204",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q205",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q206",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q207",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q208",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q209",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q210",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q211",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q212",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q213",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q214",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q215",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q216",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q217",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q218",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q219",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q220",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q221",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q222",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q223",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q224",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q225",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q226",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q227",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q228",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q229",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q230",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q231",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q232",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q233",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q234",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q235",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q236",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q237",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q238",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q239",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q240",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q241",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q242",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q243",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q244",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q245",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q246",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q247",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q248",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q249",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q250",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q251",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q252",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q253",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q254",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q255",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q256",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q257",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q258",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q259",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q260",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q261",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q262",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q263",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q264",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q265",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q266",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q267",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q268",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q269",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q270",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q271",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q272",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q273",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q274",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q275",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q276",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q277",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q278",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q279",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q280",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q281",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q282",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q283",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q284",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q285",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q286",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q287",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q288",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q289",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q290",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q291",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q292",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q293",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q294",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q295",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q296",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q297",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q298",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q299",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q300",
+    "answer": "권장안 적용",
+    "status": "APPROVED_OPTION_UNRESOLVED",
+    "production_blocker": true
+  },
+  {
+    "id": "Q55-US-FIX",
+    "answer": "applicationMetaData.earliestPublicationDate",
+    "status": "CONFIRMED_TEXT",
+    "production_blocker": false
+  },
+  {
+    "id": "Q55-KR-CPC",
+    "answer": "patentCpcInfo",
+    "status": "CONFIRMED_TEXT",
+    "production_blocker": false
+  }
+]
