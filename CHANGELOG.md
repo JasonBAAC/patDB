@@ -17,3 +17,4 @@
 2026-12-24: KR 문헌 수집 Pipeline(kr_pipeline.collect_kr, CLI collect-kr --live --limit) 및 실제 HTTP 전송(api.HttpTransport, Q225-D·Q226-D) 추가. 기본은 차단.
 2026-12-24: KIPRIS 공개일 검색 docsStart 규칙 실측 반영(1부터 세는 Record 위치, Page 30건, SearchStartNumber=docsStart-1).
 2026-12-24: KIPRIS 전문파일정보 실제 요소 이름(fullTextFileInfo) 허용, collect-kr Report는 특허 목록 대신 건수 표시.
+2026-12-24: KIPRIS 등록공보(KR_RegisterPatent) 파싱, 일부 전문만 파싱된 출원은 PARTIAL로 재시도, 실제 등록·공개공보 Fixture 추가.

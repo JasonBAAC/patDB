@@ -4,7 +4,7 @@
 - 전체 USPTO XML 및 실제 이미지/화학구조 파일 미확보. (원문에는 KIPRIS·US12674003 XML 샘플과 API 응답 샘플만 포함)
 - API 실제 인증, HTTPS, quota reset 및 해외 API 계약 미검증.
 - 분할 연도(Q127-D 문헌 발행연도)·적재 시점(Q69-D) 해소, 설계 문서 반영 완료(2026-12-24). 전체 DDL(MongoDB 포함) 미확정.
-- SQLite 저장소는 출원번호 키(DEC-008)·등록문헌 우선 선택으로 전환됨(2026-12-24). KIPRIS CPC는 Row의 `cpc` 셀로 병합(DEC-009), KR 공개특허 XML 파서 구현(2026-12-24). 실제 KIPRIS XML 원본(1020140022331)으로 파서 검증 완료. 수집 Pipeline의 Canonical 기록, Canonical→DuckDB·SQLite 적재기 구현(2026-12-24). KR 수집 Pipeline(`collect-kr`) 구현, `sync_partition` 제거(2026-12-24). 남은 사항: KR 등록공보 XML Root·구조 미확인, KR 수집 Pipeline 실제 API 검증 일부 완료(공개일 검색 Page 구조·docsStart 의미 실측 2026-12-24), 전문파일정보 응답 구조 실측(요소 이름 fullTextFileInfo), 다운로드 실제 응답 미검증, KIPRIS HTTPS 지원 미확인(현재 HTTP 예외), 인증키 환경변수 이름(`KIPRIS_ACCESS_KEY` vs 원문 `KIPRIS_PLUS_API_KEY`) 미정.
+- SQLite 저장소는 출원번호 키(DEC-008)·등록문헌 우선 선택으로 전환됨(2026-12-24). KIPRIS CPC는 Row의 `cpc` 셀로 병합(DEC-009), KR 공개특허 XML 파서 구현(2026-12-24). 실제 KIPRIS XML 원본(1020140022331)으로 파서 검증 완료. 수집 Pipeline의 Canonical 기록, Canonical→DuckDB·SQLite 적재기 구현(2026-12-24). KR 수집 Pipeline(`collect-kr`) 구현, `sync_partition` 제거(2026-12-24). KR 등록공보 XML(`KR_RegisterPatent`) 실제 응답으로 확인·파서 반영(2026-12-24, 발행일 필드 해석은 확인 필요). 남은 사항: KR 수집 Pipeline 실제 API 검증 일부 완료(공개일 검색 Page 구조·docsStart 의미 실측 2026-12-24), 전문파일정보·다운로드 실제 응답 실측(1건 수집 성공), KIPRIS HTTPS 지원 미확인(현재 HTTP 예외), 인증키 환경변수 이름(`KIPRIS_ACCESS_KEY` vs 원문 `KIPRIS_PLUS_API_KEY`) 미정.
 - 구현과 확정 요구사항 불일치: 세 DB 독립 적재(DEC-003)는 Canonical 저장소만 구현, DB별 적재기 미구현(현재 SQLite→DuckDB 동기화), MongoDB 미구현(소유자 결정으로 연기), CPC role은 USPTO만 구현(KIPRIS XML 구분 Tag 원문 미확인), 디스크 5단계는 판정·보고만 구현(단계별 대응은 소유자 결정으로 보류), Job 상태명은 구현 유지·대응표 기록(소유자 결정).
 - 실제 프로그램 및 테스트 미구현.
 - 이전 Golden Dataset 합계 오류: 열거된 목표 합계는 125건(기존 표기 120건).

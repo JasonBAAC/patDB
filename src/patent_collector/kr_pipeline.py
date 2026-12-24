@@ -155,7 +155,7 @@ def collect_kr(root, api, open_date, minimum=10_000_000_000, *, limit=None):
     try:
         db.execute('CREATE TABLE IF NOT EXISTS kr_task(application_number TEXT PRIMARY KEY, open_date TEXT NOT NULL, status TEXT NOT NULL, error TEXT)'); commit(db)
         found = discover(api, open_date)
-        report = dict(found, patents=len(found['patents']), succeeded=0, skipped=0, deferred=0, failed=0, remaining=0, errors={}, production_enabled=False)
+        report = dict(found, patents=len(found['patents']), succeeded=0, partial=0, skipped=0, deferred=0, failed=0, remaining=0, errors={}, production_enabled=False)
         processed = 0
         for number in found['patents']:
             row = db.execute('SELECT status FROM kr_task WHERE application_number=?', (number,)).fetchone()
@@ -171,11 +171,13 @@ def collect_kr(root, api, open_date, minimum=10_000_000_000, *, limit=None):
                         for record, raw in docs: store.put(record, raw)
                         publish_current(root, store, f'KR{number}', job, minimum)
                     finally: store.close()
-                status, error = ('SUCCEEDED', None) if docs else ('DEFERRED', 'NO_PARSEABLE_FULLTEXT' if unparsed else 'NO_FULLTEXT')
+                if docs and not unparsed: status, error = 'SUCCEEDED', None
+                elif docs: status, error = 'PARTIAL', 'UNPARSEABLE_FULLTEXT'  # stored what parsed; retried next run
+                else: status, error = 'DEFERRED', 'NO_PARSEABLE_FULLTEXT' if unparsed else 'NO_FULLTEXT'
             except (CoreError, ValueError, OSError) as exc:
                 status, error = 'FAILED', exc.code.name if isinstance(exc, CoreError) else type(exc).__name__
                 report['errors'][number] = error
             db.execute('UPDATE kr_task SET status=?,error=? WHERE application_number=?', (status, error, number)); commit(db)
-            report[{'SUCCEEDED': 'succeeded', 'DEFERRED': 'deferred', 'FAILED': 'failed'}[status]] += 1
+            report[{'SUCCEEDED': 'succeeded', 'PARTIAL': 'partial', 'DEFERRED': 'deferred', 'FAILED': 'failed'}[status]] += 1
         return report
     finally: db.close()

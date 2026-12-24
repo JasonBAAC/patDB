@@ -54,7 +54,7 @@ def parse_kipris_cpc(raw):
 _DECL = re.compile(rb'\A\s*<\?xml[^>]*?encoding=["\']([A-Za-z0-9._-]+)["\'][^>]*\?>')
 _KR_DATE = re.compile(r'(\d{4})\D+(\d{1,2})\D+(\d{1,2})\D*')
 _KR_KIND = re.compile(r'\(([A-Z][0-9]?)\)\s*$')
-KR_ROOTS = {'KR_OpenPatent': 'PUBLICATION'}  # KR-XML-013; other roots are not confirmed in the original
+KR_ROOTS = {'KR_OpenPatent': 'PUBLICATION', 'KR_RegisterPatent': 'GRANT'}  # KR-XML-013; grant root observed on the live API 2026-12-24
 
 
 def _kr_decode(raw):
@@ -103,7 +103,10 @@ def parse_kipris(raw):
     if bib is None or doc is None: raise CoreError(ErrorCode.VALIDATION)
     from .core import normalize_application_number
     try:
-        number = normalize_application_number('KR', (bib.findtext('KR_OpenNumber') or '').strip())[2:]
+        grant = KR_ROOTS[root.tag] == 'GRANT'
+        # Grant: KR_RegisterNumber, document date KR_PublicationDate (the only date after registration in the
+        # observed sample). Publication: KR_OpenNumber / KR_OpenDate (original 9100~9120).
+        number = normalize_application_number('KR', (bib.findtext('KR_RegisterNumber' if grant else 'KR_OpenNumber') or '').strip())[2:]
         kind = _KR_KIND.search((bib.findtext('KR_DocumentType') or '').strip())
         ident = DocumentId('KR', number, kind.group(1) if kind else None)  # kind code never guessed (original 7.2)
     except ValueError: raise CoreError(ErrorCode.VALIDATION) from None
@@ -113,7 +116,13 @@ def parse_kipris(raw):
               for section, path in (('abstract-figure', 'abstract/abstract-figure'), ('drawings', 'drawings'))
               for holder in doc.findall(path) for n in holder.iter('img')]
     return {'identifier': asdict(ident), 'source_provider': 'KIPRIS', 'document_type': KR_ROOTS[root.tag],
-            'raw_sha256': sha256_bytes(raw), 'publication_date': _kr_date(bib.findtext('KR_OpenDate')),
+            'raw_sha256': sha256_bytes(raw), 'publication_date': _kr_date(bib.findtext('KR_PublicationDate' if grant else 'KR_OpenDate')),
+            'kr_numbers': {'open_number': (bib.findtext('KR_OpenNumber') or bib.findtext('KR_PublicationNumber') or '').strip() or None,
+                           'open_date': _kr_date(bib.findtext('KR_OpenDate')),
+                           'publication_number': (bib.findtext('KR_PublicationNumber') or '').strip() or None,
+                           'publication_date': _kr_date(bib.findtext('KR_PublicationDate')),
+                           'register_number': (bib.findtext('KR_RegisterNumber') or '').strip() or None,
+                           'register_date': _kr_date(bib.findtext('KR_RegisterDate'))},
             'language': (bib.findtext('KR_RequestInformation/KR_LanguageCode') or '').strip() or None,
             'claim_count': (bib.findtext('KR_RequestInformation/KR_ClaimCount') or '').strip() or None,
             'title': (_kr_text(doc.find('description/invention-title')) or '').strip() or None,
@@ -125,7 +134,7 @@ def parse_kipris(raw):
             'application_reference': {'country': 'KR', 'doc-number': (app.findtext('KR_ApplicationNumber') or '').strip() or None if app is not None else None,
                                       'date': _kr_date(app.findtext('KR_ApplicationDate')) if app is not None else None},
             'bibliography_xml': xml(bib),
-            'parties': [{'tag': n.tag, 'xml': xml(n)} for n in bib if n.tag in ('KR_Applicant', 'KR_Inventor', 'KR_Agent')],
+            'parties': [{'tag': n.tag, 'xml': xml(n)} for n in bib if n.tag in ('KR_Applicant', 'KR_RightHolder', 'KR_Inventor', 'KR_Agent')],
             'classifications': [{'tag': n.tag, 'xml': xml(n), 'role': None} for n in bib.iter() if n.tag in ('KR_MainClassification', 'KR_SubClassification')],
             'assets': assets,
             'references': [{'tag': n.tag, 'attributes': dict(n.attrib), 'text': _kr_text(n)} for n in doc.iter() if n.tag in ('patcit', 'claim-ref', 'figref') or 'idref' in n.attrib]}

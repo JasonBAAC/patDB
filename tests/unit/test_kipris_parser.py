@@ -69,6 +69,7 @@ def test_encoding_must_match_declaration():
 @pytest.mark.parametrize('bad', [
     b'<?xml version="1.0"?><!DOCTYPE x [<!ENTITY e "x">]><KR_OpenPatent/>',
     b'<?xml version="1.0"?><us-patent-grant/>',
+    b'<?xml version="1.0"?><KR_CorrectionPatent><KR_Bibliographic/><PatentCAFDOC/></KR_CorrectionPatent>',
     b'<?xml version="1.0"?><KR_OpenPatent><KR_Bibliographic/></KR_OpenPatent>'])
 def test_rejects_unsafe_or_unknown_documents(bad):
     with pytest.raises(CoreError):
@@ -106,3 +107,37 @@ def test_real_kipris_sample_matches_original_facts():
     nums = [n for s in r['sections'] for n in __import__('re').findall(r'<p num="(\d{4})"', s['xml'])]
     assert nums == [f'{i:04d}' for i in range(1, 49)]
     assert 'num="0001a"' in r['abstract_xml'] and '�' not in r['abstract']
+
+
+GRANT = Path('tests/fixtures/kr_register_patent_1020140083007.xml').read_bytes()  # 실제 응답 Byte (2026-12-24)
+OPEN = Path('tests/fixtures/kr_open_patent_1020140083007.xml').read_bytes()
+
+
+def test_real_grant_document():
+    r = parse_kipris(GRANT)
+    assert r['document_type'] == 'GRANT'  # KR_RegisterPatent
+    assert r['identifier'] == {'country': 'KR', 'number': '101683217', 'kind_code': 'B1'}
+    assert application_key(r) == 'KR1020140083007'
+    assert r['publication_date'] == '2016-12-07'  # 등록공보 발행일 (KR_PublicationDate)
+    assert r['kr_numbers'] == {'open_number': '10-2015-0101351', 'open_date': '2015-09-03', 'publication_number': '10-2015-0101351',
+                               'publication_date': '2016-12-07', 'register_number': '10-1683217', 'register_date': '2016-11-30'}
+    assert [p['tag'] for p in r['parties']] == ['KR_RightHolder', 'KR_Inventor', 'KR_Agent']
+    assert r['claims'] and r['sections']
+
+
+def test_real_publication_of_same_application():
+    r = parse_kipris(OPEN)
+    assert (r['document_type'], r['identifier']['number'], r['identifier']['kind_code']) == ('PUBLICATION', '1020150101351', 'A')
+    assert r['kr_numbers']['register_number'] is None and r['kr_numbers']['open_number'] == '10-2015-0101351'
+
+
+def test_grant_preferred_over_publication_in_store(tmp_path):
+    store = Store(tmp_path, 'KR', 2015, minimum=0)
+    try:
+        store.put(parse_kipris(OPEN), OPEN)
+        store.put(parse_kipris(GRANT), GRANT)
+        payload = store.db.execute('SELECT payload FROM document_revision WHERE is_current=1').fetchone()[0]
+        assert __import__('json').loads(payload)['document_type'] == 'GRANT'
+        assert store.put(parse_kipris(OPEN), OPEN) == 2  # later publication does not replace the grant (Q4-D)
+    finally:
+        store.close()

@@ -178,3 +178,25 @@ def test_fulltext_info_live_element_name():
 def test_report_counts_patents_instead_of_listing(tmp_path):
     a, _ = api(tmp_path, [page(['1020140022331'], 1), info(FILE_URL), DOC])
     assert collect_kr(tmp_path, a, '20150903', minimum=0)['patents'] == 1
+
+
+GRANT = Path('tests/fixtures/kr_register_patent_1020140083007.xml').read_bytes()
+OPEN = Path('tests/fixtures/kr_open_patent_1020140083007.xml').read_bytes()
+
+
+def test_grant_and_publication_files_grant_row(tmp_path):
+    a, _ = api(tmp_path, [page(['1020140083007'], 1), info(FILE_URL, FILE_URL), GRANT, OPEN])  # 실측 순서: 등록, 공개
+    r = collect_kr(tmp_path, a, '20150903', minimum=0)
+    assert (r['succeeded'], r['partial']) == (1, 0)
+    rec = CanonicalStore(tmp_path, 0).latest('KR', 'KR1020140083007')
+    assert rec['payload']['document_type'] == 'GRANT' and rec['payload']['publication_date'] == '2016-12-07'
+
+
+def test_partly_unparseable_is_partial_and_retried(tmp_path):
+    other = b'<?xml version="1.0" encoding="UTF-8"?><KR_CorrectionPatent/>'
+    a, _ = api(tmp_path, [page(['1020140083007'], 1), info(FILE_URL, FILE_URL), other, OPEN])
+    r = collect_kr(tmp_path, a, '20150903', minimum=0)
+    assert (r['succeeded'], r['partial']) == (0, 1)
+    assert CanonicalStore(tmp_path, 0).latest('KR', 'KR1020140083007') is not None  # parsed document still stored
+    a, t = api(tmp_path, [page(['1020140083007'], 1), info(FILE_URL, FILE_URL), GRANT, OPEN])
+    assert collect_kr(tmp_path, a, '20150903', minimum=0)['succeeded'] == 1 and len(t.calls) == 4  # not skipped
