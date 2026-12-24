@@ -20,7 +20,7 @@
 - USPTO: Patent File Wrapper Documents API 그룹 주간 1,200,000회 [Q71]. 경고 80%(960,000), 제한 강화 90%(1,080,000), 신규 일반 요청 중지 95%(1,140,000) [Q190-D][Q80-E]. 초기화 시점은 원문에서도 미확인 (원문 9595).
 - 제한 구현: Token Bucket 및 기간별 호출량 제한 [Q189-D], 전체·국가·API 그룹·Endpoint별 동시 요청 제한 [Q188-D].
 - HTTPS 기본·인증서 검증 [Q225-D]. KIPRIS 샘플은 http이므로 운영 전 HTTPS 지원 확인 필요. 인증키는 로그·샘플 URL에 기록 금지.
-- KR 수집 구현(`kr_pipeline`, 2026-12-24): `openDateSearchInfo`(openDate·docsStart·accessKey) → 특허(출원번호 앞 `10`)만 선별(원문 4.3) → `patentFullTextFileInfo`(applicationNumber·accessKey) → 모든 `filePathInfo/path`를 원본 Byte로 다운로드(`fileToss.jsp?arg=`) → `parse_kipris`. 문헌 유형은 XML 내용으로 판정, 응답 순서로 판정하지 않음(원문 9.4). 파싱 가능한 전문이 없으면 DEFERRED(원문 5.2). Pagination: docsStart=1 시작, 다음 docsStart = SearchStartNumber + 반환 건수(PROPOSED, 원문은 Page Size 미확정), 반복·빈 Page·전체 건수 변경·전체 건수 초과는 거부(K-DISC-001~008). 호출 간격 기본 초당 10건(PROPOSED, 원문 한도 초당 50건 미만). 인증키 환경변수는 기존 구현의 `KIPRIS_ACCESS_KEY`(원문 표기 `KIPRIS_PLUS_API_KEY`와 다름, 통일 여부 미정).
+- KR 수집 구현(`kr_pipeline`, 2026-12-24): `openDateSearchInfo`(openDate·docsStart·accessKey) → 특허(출원번호 앞 `10`)만 선별(원문 4.3) → `patentFullTextFileInfo`(applicationNumber·accessKey) → 모든 `filePathInfo/path`를 원본 Byte로 다운로드(`fileToss.jsp?arg=`) → `parse_kipris`. 문헌 유형은 XML 내용으로 판정, 응답 순서로 판정하지 않음(원문 9.4). 파싱 가능한 전문이 없으면 DEFERRED(원문 5.2). Pagination(실제 API 실측 2026-12-24, openDate 20150903, Total 526): docsStart는 1부터 세는 Record 위치, Page당 30건, SearchStartNumber는 docsStart-1을 반환(docsStart=1이면 1). 다음 docsStart = docsStart + 반환 건수, 반환된 SearchStartNumber가 규칙과 다르면 거부, 반복·빈 Page·전체 건수 변경·전체 건수 초과는 거부(K-DISC-001~008). 호출 간격 기본 초당 10건(PROPOSED, 원문 한도 초당 50건 미만). 인증키 환경변수는 기존 구현의 `KIPRIS_ACCESS_KEY`(원문 표기 `KIPRIS_PLUS_API_KEY`와 다름, 통일 여부 미정).
 
 ## 관련 확정 요구사항 (등록부 발췌)
 

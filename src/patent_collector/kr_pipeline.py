@@ -8,7 +8,9 @@ Q4-D) -> canonical (DEC-003). Document type is taken from the XML itself, never 
 
 Confirmed: endpoints and parameters (original 3.2, 4.1, 9.1~9.3), KIPRIS limit of 50 requests/second
 per ID (original 4362 block), keys and `arg` never logged (original 3.x).
-PROPOSED: docsStart of the next page = SearchStartNumber + records returned; default 10 requests/second;
+Observed on the live API (2026-12-24, openDate 20150903): docsStart is a 1-based record position, pages hold
+30 records, SearchStartNumber echoes docsStart-1 (1 for docsStart=1); next docsStart = docsStart + returned.
+PROPOSED: default 10 requests/second;
 task table kr_task in collection.sqlite; job id collect-kr:<openDate>; partition year = openDate year.
 """
 import re
@@ -104,12 +106,16 @@ class KiprisLive:
         return self._send('fulltext_file', FILE_PATH, params)
 
 
+def expected_search_start(docs_start):
+    return max(1, docs_start - 1)  # observed echo rule, see module docstring
+
+
 def discover(api, open_date):
     """K-DISC-001~008: start at 1, next start = start + returned, refuse repeated/empty pages and total changes."""
     start, total, returned, seen, order = 1, None, 0, set(), []
     while total is None or returned < total:
         page = api.open_date(open_date, start)
-        if page['start'] != start: raise CoreError(ErrorCode.VALIDATION)
+        if page['start'] != expected_search_start(start): raise CoreError(ErrorCode.VALIDATION)
         if total is not None and page['total'] != total: raise CoreError(ErrorCode.VALIDATION)  # K-DISC-007
         total = page['total']
         if total == 0: break

@@ -15,3 +15,4 @@
 2026-12-24: 수집 Pipeline의 Canonical 기록(publish_current), Canonical→SQLite 적재기(load_sqlite), 실제 KIPRIS XML Fixture 추가.
 2026-12-24: sync_partition(SQLite outbox→DuckDB 동기화)·outbox·stream_reconcile·mirror_assets·CLI sync 제거, mirror_report를 Canonical 대조 점검으로 교체.
 2026-12-24: KR 문헌 수집 Pipeline(kr_pipeline.collect_kr, CLI collect-kr --live --limit) 및 실제 HTTP 전송(api.HttpTransport, Q225-D·Q226-D) 추가. 기본은 차단.
+2026-12-24: KIPRIS 공개일 검색 docsStart 규칙 실측 반영(1부터 세는 Record 위치, Page 30건, SearchStartNumber=docsStart-1).

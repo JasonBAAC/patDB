@@ -55,7 +55,7 @@ def test_parse_discovery_and_fulltext_info():
 
 
 def test_discovery_pages_filters_and_dedups(tmp_path):
-    a, t = api(tmp_path, [page(['1020140022331', '2020200004187'], 4), page(['1020140022331', '1020050050026'], 4, start=3)])
+    a, t = api(tmp_path, [page(['1020140022331', '2020200004187'], 4), page(['1020140022331', '1020050050026'], 4, start=2)])  # SearchStartNumber = docsStart-1 (실측)
     r = discover(a, '20150903')
     assert [c.params['docsStart'] for c in t.calls] == ['1', '3']  # K-DISC-001, next = start + returned
     assert all(c.params['openDate'] == '20150903' for c in t.calls)
@@ -64,9 +64,9 @@ def test_discovery_pages_filters_and_dedups(tmp_path):
 
 
 @pytest.mark.parametrize('pages,reason', [
-    ([page(['1020140022331'], 3), page(['1020140022331'], 3, start=2)], 'repeat'),      # K-DISC-003
-    ([page(['1020140022331'], 3), page([], 3, start=2)], 'empty'),                      # K-DISC-008
-    ([page(['1020140022331'], 3), page(['1020050050026'], 4, start=2)], 'total'),       # K-DISC-007
+    ([page(['1020140022331'], 3), page(['1020140022331'], 3, start=1)], 'repeat'),      # K-DISC-003
+    ([page(['1020140022331'], 3), page([], 3, start=1)], 'empty'),                      # K-DISC-008
+    ([page(['1020140022331'], 3), page(['1020050050026'], 4, start=1)], 'total'),       # K-DISC-007
 ])
 def test_discovery_anomalies_refused(tmp_path, pages, reason):
     a, _ = api(tmp_path, pages)
@@ -152,3 +152,16 @@ def test_more_records_than_total_refused(tmp_path):
     a, _ = api(tmp_path, [page(['1020140022331', '1020050050026'], 1)])
     with pytest.raises(CoreError):
         discover(a, '20150903')  # K-DISC-004
+
+
+def test_search_start_echo_rule():
+    """실측(2026-12-24, openDate 20150903): docsStart는 1부터 세는 Record 위치, Page 30건,
+    SearchStartNumber = docsStart-1 (docsStart=1이면 1)."""
+    from patent_collector.kr_pipeline import expected_search_start
+    assert [expected_search_start(d) for d in (1, 2, 3, 31, 61)] == [1, 1, 2, 30, 60]
+
+
+def test_unexpected_search_start_refused(tmp_path):
+    a, _ = api(tmp_path, [page(['1020140022331'], 2), page(['1020050050026'], 2, start=2)])  # docsStart=2 must echo 1
+    with pytest.raises(CoreError):
+        discover(a, '20150903')
