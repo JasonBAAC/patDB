@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="EUC-KR"?>
+<?xml-stylesheet type="text/xsl" href="UnexPat.xsl"?>
+<!-- SYNTHETIC FIXTURE: structure follows a KIPRIS KR_OpenPatent sample (original PRD 9085~9200); all text is synthetic. <claim num="9">comment only</claim> -->
+<KR_OpenPatent>
+<KR_Bibliographic version="2.0">
+<KR_PublishingORG>대한민국특허청(KR)</KR_PublishingORG>
+<KR_DocumentType>공개특허공보(A)</KR_DocumentType>
+<KR_IPCInformation ver="8">
+<KR_MainClassification level="A" value="I">B05B 13/00	(2006.01)</KR_MainClassification>
+<KR_SubClassification level="A" value="I">B05B 15/00	(2006.01)</KR_SubClassification>
+</KR_IPCInformation>
+<KR_OpenNumber>10-2015-0101093</KR_OpenNumber>
+<KR_OpenDate>2015년09월03일</KR_OpenDate>
+<KR_ApplicationInformation>
+<KR_ApplicationNumber>10-2014-0022331</KR_ApplicationNumber>
+<KR_ApplicationDate>2014년02월26일</KR_ApplicationDate>
+<KR_ExaminationRequestDate>2014년02월26일</KR_ExaminationRequestDate>
+</KR_ApplicationInformation>
+<KR_Applicant><KR_ApplicantInformation><KR_ORGName>가상출원인 주식회사</KR_ORGName><KR_Country>KR</KR_Country><KR_Postcode>00000</KR_Postcode><KR_Address>가상주소</KR_Address></KR_ApplicantInformation></KR_Applicant>
+<KR_Inventor><KR_InventorInformation><KR_Name>홍길동</KR_Name><KR_Country>KR</KR_Country><KR_Postcode>00000</KR_Postcode><KR_Address>가상주소</KR_Address></KR_InventorInformation></KR_Inventor>
+<KR_Agent><KR_AgentInformation><KR_Name>가상대리인</KR_Name></KR_AgentInformation></KR_Agent>
+<KR_RequestInformation><KR_LanguageCode>KR</KR_LanguageCode><KR_ClaimCount> 2 </KR_ClaimCount><KR_InventionTitle>가상 분사 장치</KR_InventionTitle></KR_RequestInformation>
+</KR_Bibliographic>
+<PatentCAFDOC docflag="1.0" documentID="1393377371">
+<description>
+<invention-title>가상 분사 장치{SYNTHETIC SPRAY DEVICE}</invention-title>
+<technical-field><p num="0001">본 발명은 가상 분사 장치에 관한 것이다.<br/>둘째 줄</p></technical-field>
+<background-art><p num="0002">배경 문단.</p><p num="0003">배경 문단 둘.</p></background-art>
+<citation-list><patent-literature><p num="0004"><patcit num="0001"><text>(특허문헌 1) 가상 인용 제10-0000000-0000호</text></patcit><patcit num="0002"><text>(특허문헌 2) 가상 인용 둘</text></patcit></p></patent-literature></citation-list>
+<summary-of-invention>
+<tech-problem><p num="0005">해결 과제.</p></tech-problem>
+<tech-solution><p num="0006">해결 수단.</p></tech-solution>
+<advantageous-effects><p num="0007">효과.</p></advantageous-effects>
+</summary-of-invention>
+<description-of-drawings><p num="0008">도 1은 사시도.<br/>도 2는 단면도.</p></description-of-drawings>
+<description-of-embodiments><p num="0009">실시예 문단.</p></description-of-embodiments>
+<reference-signs-list><p num="0010">1: 본체<br/>2: 노즐</p></reference-signs-list>
+</description>
+<claims>
+<claim num="1"><claim-text>본체(1);<br/>노즐(2)을 포함하는 분사 장치.</claim-text></claim>
+<claim num="2"><claim-text>삭제</claim-text></claim>
+</claims>
+<abstract>
+<summary><p num="0001a">요약 문단.<br/>둘째 줄</p></summary>
+<abstract-figure><p num="0002a"><img id="i0003" he="80" wi="60" file="P1020140022331.tif" img-format="tif"/></p></abstract-figure>
+</abstract>
+<drawings>
+<figure num="1"><img id="i0001" he="199" wi="66" file="pat00001.tif" img-format="tif"/></figure>
+<figure num="2"><img id="i0002" he="120" wi="70" file="pat00002.tif" img-format="tif"/></figure>
+</drawings>
+</PatentCAFDOC>
+</KR_OpenPatent>

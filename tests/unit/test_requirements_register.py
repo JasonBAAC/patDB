@@ -64,7 +64,7 @@ def test_superseded_entries_point_to_decision():
 
 
 def test_conflict_decisions_d3_to_d7():
-    assert sorted(DECISIONS) == [f'DEC-00{i}' for i in range(1, 9)]
+    assert sorted(DECISIONS) == [f'DEC-00{i}' for i in range(1, 10)]
     assert DECISIONS['DEC-003']['evidence']['affirms'] == ['Q15']
     assert DECISIONS['DEC-005']['evidence']['affirms'] == ['Q35', 'Q51']
     assert DECISIONS['DEC-006']['evidence']['affirms'] == ['Q67']
@@ -75,13 +75,13 @@ def test_conflict_decisions_d3_to_d7():
 
 def test_amended_entries_point_to_decision():
     amended = {r['id']: r['evidence']['amended_by'] for r in QS if r['evidence'].get('amended_by')}
-    assert amended == {'Q41': 'DEC-007', 'Q86': 'DEC-004', 'Q135': 'DEC-008'}
+    assert amended == {'Q41': 'DEC-007', 'Q42': 'DEC-009', 'Q86': 'DEC-004', 'Q135': 'DEC-008'}
     for q, dec in amended.items():
         assert q in DECISIONS[dec]['evidence']['amends']
         assert next(r for r in QS if r['id'] == q)['status'] == 'CONFIRMED_SOURCE'
     for d in DECISIONS.values():
         for q in d['evidence'].get('affirms', []) + d['evidence'].get('review', []):
-            assert next(r for r in QS if r['id'] == q)['status'] == 'CONFIRMED_SOURCE', (d['id'], q)
+            assert next(r for r in REGISTER if r['id'] == q)['status'] in ('CONFIRMED_SOURCE', 'CONFIRMED_TEXT'), (d['id'], q)
 
 
 def test_dec008_application_key_format():
@@ -89,3 +89,9 @@ def test_dec008_application_key_format():
     assert d['answer'] == 'US18123456'
     assert d['evidence']['affirms'] == ['Q43'] and d['evidence']['amends'] == ['Q135']
     assert d['evidence']['lines'] == [2705, 7149]
+
+
+def test_dec009_cpc_cell():
+    d = DECISIONS['DEC-009']
+    assert d['answer'] == "KIPRIS CPC '|' 단일 셀"
+    assert d['evidence']['affirms'] == ['Q55-KR-CPC'] and d['evidence']['amends'] == ['Q42']

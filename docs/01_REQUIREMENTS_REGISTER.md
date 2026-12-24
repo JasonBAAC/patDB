@@ -46,7 +46,7 @@
 | Q39 | 등록일 보조 검색으로 추가 수집 |  | CONFIRMED_SOURCE | CONFIRMED_TABLE_v0.4 6666 |
 | Q40 | 저장하지 않음 |  | CONFIRMED_SOURCE | CONFIRMED_TABLE_v0.4 6667 |
 | Q41 | abstract는 String, 나머지는 JSON Object |  | CONFIRMED_SOURCE (수정 DEC-007) | CONFIRMED_TABLE_v0.4 6668 |
-| Q42 | JSON Array |  | CONFIRMED_SOURCE | CONFIRMED_TABLE_v0.4 6669 |
+| Q42 | JSON Array |  | CONFIRMED_SOURCE (수정 DEC-009) | CONFIRMED_TABLE_v0.4 6669 |
 | Q43 | 국가 코드 포함 및 국가별 정규화 |  | CONFIRMED_SOURCE | CONFIRMED_TABLE_v0.4 6670 |
 | Q44 | 국가·출원번호·문헌번호·관계 유형 포함 JSON |  | CONFIRMED_SOURCE | CONFIRMED_TABLE_v0.4 6671 |
 | Q45 | 표준 상태는 currentStatus, 원본 상태는 Metadata |  | CONFIRMED_SOURCE | CONFIRMED_TABLE_v0.4 6672 |
@@ -315,3 +315,4 @@
 | DEC-006 | SQLite3·DuckDB DB 파일 분할 | SQLite3와 DuckDB는 DB 파일을 분할(기본 COUNTRY_YEAR) — 재확인 Q67; 대체 Q29 | CONFIRMED_OWNER_DECISION | OWNER_DECISION 2026-12-24 |
 | DEC-007 | Specification Column JSON 타입 통일 | Specification Column은 abstract를 포함해 JSON 타입으로 통일 — 재확인 Q9; 수정 Q41; 영향 검토 Q98·Q148; Q41 원문 "abstract는 String" → abstract도 JSON | CONFIRMED_OWNER_DECISION | OWNER_DECISION 2026-12-24 |
 | DEC-008 | US18123456 | 출원번호 키는 국가코드와 정규화 번호를 구분자 없이 결합 (예: US18123456, KR1020050050026). 공백·/·,·- 제거, Kind Code 미부착 — 재확인 Q43; 수정 Q135; Q135-D 원문 표기 "US:{normalizedApplicationNumber}" → 구분자 없는 "US18123456" | CONFIRMED_OWNER_DECISION | OWNER_DECISION 2026-12-24 |
+| DEC-009 | KIPRIS CPC '\|' 단일 셀 | KIPRIS CPC 응답을 정리하여 출원 Row의 하나의 셀(cpc)에 '\|' 구분자로 저장. 정리: 공백 제거 code, 응답 순서 유지, 동일 code 중복 제거 — 재확인 Q55-KR-CPC; 수정 Q42; Q42 "복수 값은 JSON Array" 중 KIPRIS CPC는 '\|' 구분 문자열 셀 | CONFIRMED_OWNER_DECISION | OWNER_DECISION 2026-12-24 |

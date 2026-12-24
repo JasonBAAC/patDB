@@ -68,6 +68,9 @@ class Store:
         if ident.country!=self.country or sha256_bytes(raw)!=record['raw_sha256']: raise ValueError('Record mismatch')
         key=application_key(record)
         if key[:2]!=self.country: raise ValueError('Record mismatch')
+        if not record.get('dataset') and self.backend=='sqlite':
+            cell=self._current_cpc(key)
+            if cell is not None: record=dict(record,cpc=cell)  # CPC cell merged into the application row
         payload=json.dumps(record,ensure_ascii=False,sort_keys=True)
         require_space(self.path.parent,self.minimum,len(payload.encode())+len(raw))
         if asset_rows is not None and self.backend != 'sqlite': raise ValueError('SQLite authoritative')
@@ -106,15 +109,35 @@ class Store:
         except Exception:
             self.db.rollback(); raise
 
+    def _current_cpc(self, key):
+        row=self.db.execute("SELECT payload FROM application_dataset WHERE application_key=? AND dataset='application_cpc' AND is_current=1",(key,)).fetchone()
+        return json.loads(row[0]).get('cpc') if row else None
+
+    def _merge_cpc_into_row(self, key, cell):
+        """New row revision carrying the CPC cell; assets and relations of the previous revision are carried over."""
+        row=self.db.execute('SELECT revision,raw_sha256,payload FROM document_revision WHERE document_key=? AND is_current=1',(key,)).fetchone()
+        if not row: return
+        merged=json.loads(row[2])
+        if merged.get('cpc')==cell: return
+        merged['cpc']=cell; rev=row[0]+1
+        self.db.execute('UPDATE document_revision SET is_current=0 WHERE document_key=? AND is_current=1',(key,))
+        self.db.execute('INSERT INTO document_revision VALUES (?,?,?,?,1)',(key,rev,row[1],json.dumps(merged,ensure_ascii=False,sort_keys=True)))
+        self.db.execute('INSERT INTO outbox VALUES (?,?)',(key,rev))
+        for table,cols in (('document_asset','ordinal,payload'),('application_relation','application_country,application_number')):
+            if self.db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name=?",(table,)).fetchone():
+                self.db.execute(f'INSERT INTO {table} SELECT document_key,?,{cols} FROM {table} WHERE document_key=? AND revision=?',(rev,key,row[0]))
+
     def _put_dataset(self, key, record, payload):
         dataset=record['dataset']
         self.db.execute('BEGIN IMMEDIATE')
         try:
             row=self.db.execute('SELECT revision,raw_sha256,payload FROM application_dataset WHERE application_key=? AND dataset=? AND is_current=1',(key,dataset)).fetchone()
-            if row and row[1:]==(record['raw_sha256'],payload): commit(self.db); return row[0]
-            rev=row[0]+1 if row else 1
-            self.db.execute('UPDATE application_dataset SET is_current=0 WHERE application_key=? AND dataset=? AND is_current=1',(key,dataset))
-            self.db.execute('INSERT INTO application_dataset VALUES (?,?,?,?,?,1)',(key,dataset,rev,record['raw_sha256'],payload))
+            if row and row[1:]==(record['raw_sha256'],payload): rev=row[0]
+            else:
+                rev=row[0]+1 if row else 1
+                self.db.execute('UPDATE application_dataset SET is_current=0 WHERE application_key=? AND dataset=? AND is_current=1',(key,dataset))
+                self.db.execute('INSERT INTO application_dataset VALUES (?,?,?,?,?,1)',(key,dataset,rev,record['raw_sha256'],payload))
+            if dataset=='application_cpc': self._merge_cpc_into_row(key,record.get('cpc'))
             commit(self.db); return rev
         except Exception:
             self.db.rollback(); raise

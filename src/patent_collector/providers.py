@@ -13,12 +13,20 @@ class UsptoFixture:
     def parse(self, raw):
         return parse_uspto(raw, allow_external_dtd=True)
 
+def cpc_cell(classifications):
+    """Owner decision 2026-12-24: CPC codes in one cell joined by '|'. Codes cleaned per Q55-KR-CPC
+    (whitespace removed), response order kept, exact duplicate codes dropped; None when empty."""
+    seen=[]
+    for c in classifications:
+        if c.code not in seen: seen.append(c.code)
+    return '|'.join(seen) or None
+
 class KiprisCpcAdapter:
     def __init__(self, api): self.api=api
     def fetch(self, application_number):
         codes=self.api.cpc(application_number)
         manifest=self.api.client.last_manifest
-        return {'identifier':{'country':'KR','number':application_number,'kind_code':'CPC'},'source_provider':'KIPRIS','raw_sha256':manifest['raw_sha256'],'dataset':'application_cpc','classifications':[dict(asdict(c),code=c.code,version=c.version) for c in codes]}, manifest
+        return {'identifier':{'country':'KR','number':application_number,'kind_code':'CPC'},'source_provider':'KIPRIS','raw_sha256':manifest['raw_sha256'],'dataset':'application_cpc','cpc':cpc_cell(codes),'classifications':[dict(asdict(c),code=c.code,version=c.version) for c in codes]}, manifest
 
 def ingest_cpc(root, adapter, application_number, year, minimum=10_000_000_000):
     record, manifest=adapter.fetch(application_number)

@@ -11,3 +11,4 @@
 2026-12-24: Canonical append-only 압축 JSONL 저장소(canonical.py) 추가. Job 상태 대응표, MongoDB 적재기 연기, 디스크 단계 대응 보류 결정 기록.
 2026-12-24: SQLite 저장소를 출원번호 키(DEC-008, US18123456)로 전환. 등록문헌 우선 선택, application_document·application_dataset 추가, 기존 문헌 키 Partition 거부.
 2026-12-24: Canonical→DuckDB 독립 적재기(duckdb_loader.py) 추가.
+2026-12-24: KIPRIS 공개특허 XML 파서(parse_kipris) 추가, KIPRIS CPC를 Row의 cpc 셀(| 구분)로 병합(DEC-009).

@@ -546,7 +546,8 @@
    "source": "2026_patentDB_PRD.md",
    "kind": "CONFIRMED_TABLE_v0.4",
    "line": 6669,
-   "question_line": 6354
+   "question_line": 6354,
+   "amended_by": "DEC-009"
   }
  },
  {
@@ -4104,6 +4105,25 @@
     7149
    ],
    "amendment": "Q135-D 원문 표기 \"US:{normalizedApplicationNumber}\" → 구분자 없는 \"US18123456\""
+  }
+ },
+ {
+  "id": "DEC-009",
+  "answer": "KIPRIS CPC '|' 단일 셀",
+  "answer_meaning": "KIPRIS CPC 응답을 정리하여 출원 Row의 하나의 셀(cpc)에 '|' 구분자로 저장. 정리: 공백 제거 code, 응답 순서 유지, 동일 code 중복 제거",
+  "status": "CONFIRMED_OWNER_DECISION",
+  "production_blocker": false,
+  "evidence": {
+   "source": "2026_patentDB_PRD.md",
+   "kind": "OWNER_DECISION",
+   "decided": "2026-12-24",
+   "affirms": [
+    "Q55-KR-CPC"
+   ],
+   "amends": [
+    "Q42"
+   ],
+   "amendment": "Q42 \"복수 값은 JSON Array\" 중 KIPRIS CPC는 '|' 구분 문자열 셀"
   }
  }
 ]

@@ -49,3 +49,83 @@ def parse_uspto(raw, *, allow_external_dtd=False):
 
 def parse_kipris_cpc(raw):
     return [dict(asdict(c),code=c.code,version=c.version) for c in parse_cpc(raw)]
+
+# KIPRIS full-text XML (KR_OpenPatent). Paths: original PRD 9100~9120; rules KR-XML-001~014 (9180~9200).
+_DECL = re.compile(rb'\A\s*<\?xml[^>]*?encoding=["\']([A-Za-z0-9._-]+)["\'][^>]*\?>')
+_KR_DATE = re.compile(r'(\d{4})\D+(\d{1,2})\D+(\d{1,2})\D*')
+_KR_KIND = re.compile(r'\(([A-Z][0-9]?)\)\s*$')
+KR_ROOTS = {'KR_OpenPatent': 'PUBLICATION'}  # KR-XML-013; other roots are not confirmed in the original
+
+
+def _kr_decode(raw):
+    """KR-XML-001: decode strictly with the declared encoding; refuse lossy or mismatched bytes."""
+    m = _DECL.match(raw)
+    enc = m.group(1).decode('ascii') if m else 'utf-8'
+    try:
+        text = raw.decode(enc)
+        if enc.replace('_', '-').lower() not in ('utf-8', 'utf8') and not raw.isascii():
+            try: raw.decode('utf-8')
+            except UnicodeDecodeError: pass
+            else: raise ValueError('Declared encoding does not match bytes')
+    except (LookupError, UnicodeDecodeError, ValueError):
+        raise CoreError(ErrorCode.VALIDATION) from None
+    if '�' in text or '\x00' in text:
+        raise CoreError(ErrorCode.VALIDATION)
+    return re.sub(r'\A\s*<\?xml[^>]*\?>', '', text, count=1)  # declaration already honoured
+
+
+def _kr_text(node):
+    """Ordered text with <br/> as a line break (KR-XML-004)."""
+    if node is None: return None
+    out = [node.text or '']
+    for c in node:
+        if isinstance(c.tag, str):
+            out.append('\n' if c.tag == 'br' else _kr_text(c))
+        out.append(c.tail or '')
+    return ''.join(out)
+
+
+def _kr_date(value):
+    if value is None or not value.strip(): return None
+    m = _KR_DATE.fullmatch(value.strip())
+    if not m: raise CoreError(ErrorCode.VALIDATION)
+    try: return normalize_date(f'{m.group(1)}-{int(m.group(2)):02d}-{int(m.group(3)):02d}').isoformat()
+    except ValueError: raise CoreError(ErrorCode.VALIDATION) from None
+
+
+def parse_kipris(raw):
+    text = _kr_decode(raw)
+    if '<!DOCTYPE' in text.upper() or '<!ENTITY' in text.upper(): raise CoreError(ErrorCode.VALIDATION)
+    try: root = ET.fromstring(text)  # comments (KR-XML-003) and the stylesheet PI (KR-XML-002) are dropped, never loaded
+    except ET.ParseError: raise CoreError(ErrorCode.VALIDATION) from None
+    if root.tag not in KR_ROOTS: raise CoreError(ErrorCode.VALIDATION)
+    bib, doc = root.find('KR_Bibliographic'), root.find('PatentCAFDOC')
+    if bib is None or doc is None: raise CoreError(ErrorCode.VALIDATION)
+    from .core import normalize_application_number
+    try:
+        number = normalize_application_number('KR', (bib.findtext('KR_OpenNumber') or '').strip())[2:]
+        kind = _KR_KIND.search((bib.findtext('KR_DocumentType') or '').strip())
+        ident = DocumentId('KR', number, kind.group(1) if kind else None)  # kind code never guessed (original 7.2)
+    except ValueError: raise CoreError(ErrorCode.VALIDATION) from None
+    app = bib.find('KR_ApplicationInformation')
+    desc, summary = doc.find('description'), doc.find('abstract/summary')
+    assets = [{'tag': n.tag, 'attributes': dict(n.attrib), 'section': section}
+              for section, path in (('abstract-figure', 'abstract/abstract-figure'), ('drawings', 'drawings'))
+              for holder in doc.findall(path) for n in holder.iter('img')]
+    return {'identifier': asdict(ident), 'source_provider': 'KIPRIS', 'document_type': KR_ROOTS[root.tag],
+            'raw_sha256': sha256_bytes(raw), 'publication_date': _kr_date(bib.findtext('KR_OpenDate')),
+            'language': (bib.findtext('KR_RequestInformation/KR_LanguageCode') or '').strip() or None,
+            'claim_count': (bib.findtext('KR_RequestInformation/KR_ClaimCount') or '').strip() or None,
+            'title': (_kr_text(doc.find('description/invention-title')) or '').strip() or None,
+            'abstract': _kr_text(summary).strip() if summary is not None else None, 'abstract_xml': xml(summary),
+            'claims': [{'number': c.get('num'), 'id': c.get('id'), 'text': _kr_text(c).strip(), 'xml': xml(c),
+                        'references': [r.get('idref') for r in c.iter('claim-ref')], 'status': None} for c in doc.findall('claims/claim')],
+            'description_xml': xml(desc),
+            'sections': [{'tag': n.tag, 'attributes': dict(n.attrib), 'text': _kr_text(n).strip(), 'xml': xml(n)} for n in desc if isinstance(n.tag, str)] if desc is not None else [],
+            'application_reference': {'country': 'KR', 'doc-number': (app.findtext('KR_ApplicationNumber') or '').strip() or None if app is not None else None,
+                                      'date': _kr_date(app.findtext('KR_ApplicationDate')) if app is not None else None},
+            'bibliography_xml': xml(bib),
+            'parties': [{'tag': n.tag, 'xml': xml(n)} for n in bib if n.tag in ('KR_Applicant', 'KR_Inventor', 'KR_Agent')],
+            'classifications': [{'tag': n.tag, 'xml': xml(n), 'role': None} for n in bib.iter() if n.tag in ('KR_MainClassification', 'KR_SubClassification')],
+            'assets': assets,
+            'references': [{'tag': n.tag, 'attributes': dict(n.attrib), 'text': _kr_text(n)} for n in doc.iter() if n.tag in ('patcit', 'claim-ref', 'figref') or 'idref' in n.attrib]}
