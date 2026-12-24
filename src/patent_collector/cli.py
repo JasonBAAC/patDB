@@ -7,7 +7,7 @@ from . import __version__
 RES = files('patent_collector').joinpath('resources')
 
 from .config import load_config
-from .core import Credentials, CoreError
+from .core import Credentials, CoreError, disk_level
 
 def init_workspace(root):
     for name in ('raw','assets','db','logs','tmp','configs'):
@@ -132,7 +132,7 @@ def main(argv=None):
             try: db.execute('SELECT 1').fetchone()
             finally: db.close()
             credentials = Credentials.from_env()
-            result = dict(python=sys.version.split()[0], sqlite=sqlite3.sqlite_version, free_bytes=free, disk_ok=free>=cfg['min_free_bytes'], kipris_key_present=bool(credentials.kipris), uspto_key_present=bool(credentials.uspto), production_enabled=False, api_tested=False)
+            result = dict(python=sys.version.split()[0], sqlite=sqlite3.sqlite_version, free_bytes=free, disk_level=disk_level(free).value, disk_ok=free>=cfg['min_free_bytes'], kipris_key_present=bool(credentials.kipris), uspto_key_present=bool(credentials.uspto), production_enabled=False, api_tested=False)
             print(json.dumps(result,indent=2)); return 0 if result['disk_ok'] else 1
         elif a.action == 'show': print(json.dumps(cfg,indent=2))
         else: print('Configuration valid; production disabled')

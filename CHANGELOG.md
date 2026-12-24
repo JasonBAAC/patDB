@@ -7,3 +7,4 @@
 2026-12-24: DEC-004 Raw 원본 보존으로 확장(Q86 일부 수정), DEC-007 abstract 포함 JSON 통일(Q41 일부 수정).
 2026-12-24: 설계 문서 docs/00·02~20을 확정 요구사항과 DEC-001~007 기준으로 갱신, 추적성 매트릭스 재생성(미연결 0건). partition_year_basis=DOCUMENT_PUBLICATION_YEAR(Q127-D).
 2026-12-24: README를 Linux/WSL2 기준 설치·운영 안내로 갱신(DEC-005). Phase 이력은 보존.
+2026-12-24: CPC role Q61-D(USPTO main-cpc/further-cpc) 구현, 디스크 5단계 판정 및 doctor 보고 추가.

@@ -102,6 +102,16 @@ def safe_path(root: Path, relative: str) -> Path:
     if target==root or not target.is_relative_to(root): raise ValueError('Unsafe path')
     return target
 
+class DiskLevel(str,Enum):
+    NORMAL='NORMAL'; WARNING='WARNING'; RESTRICTED='RESTRICTED'; CRITICAL='CRITICAL'; EMERGENCY='EMERGENCY'
+
+# 원문 9.2 저장공간 보호 (GB = 10**9 bytes). Enforcement per level is not implemented; require_space remains the write guard.
+DISK_LEVEL_FLOORS=((15*10**9,DiskLevel.NORMAL),(10*10**9,DiskLevel.WARNING),(5*10**9,DiskLevel.RESTRICTED),(3*10**9,DiskLevel.CRITICAL))
+
+def disk_level(free: int) -> DiskLevel:
+    if free<0: raise ValueError('Negative size')
+    return next((level for floor,level in DISK_LEVEL_FLOORS if free>=floor),DiskLevel.EMERGENCY)
+
 def require_space(path: Path, minimum: int, incoming: int=0):
     if minimum<0 or incoming<0: raise ValueError('Negative size')
     path=path.resolve()
