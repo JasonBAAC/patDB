@@ -18,7 +18,7 @@ def test_atomic_rollback_and_retry(tmp_path, monkeypatch):
     s=Store(tmp_path,'US',2026,minimum=0)
     try:
         assert s.db.execute('SELECT count(*) FROM document_revision').fetchone()[0]==0
-        assert s.db.execute('SELECT count(*) FROM outbox').fetchone()[0]==0
+        assert s.db.execute("SELECT name FROM sqlite_master WHERE name='outbox'").fetchone() is None
     finally: s.close()
     monkeypatch.setattr(recovery,'write_assets',original)
     assert collect(tmp_path,[f],2026,0)['succeeded']==1
@@ -36,5 +36,4 @@ def test_relation_and_revision_rollback(tmp_path, monkeypatch):
         monkeypatch.setattr(recovery,'write_assets',fail)
         with pytest.raises(sqlite3.Error): s.put(r2,raw,asset_rows=[])
         assert s.db.execute('SELECT revision,is_current FROM document_revision').fetchall()==[(1,1)]
-        assert s.db.execute('SELECT count(*) FROM outbox').fetchone()[0]==1
     finally: s.close()

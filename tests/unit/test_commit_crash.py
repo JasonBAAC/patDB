@@ -29,7 +29,7 @@ collect(sys.argv[1],[sys.argv[1]+'/source.xml'],2026,0)
     assert journal.recover(tmp_path,0)['pending']==0
     s=Store(tmp_path,'US',2026,minimum=0)
     try:
-        for table in ('document_revision','outbox','document_asset'):
+        for table in ('document_revision','document_asset'):
             assert s.db.execute('SELECT count(*) FROM '+table).fetchone()==(1,)
     finally: s.close()
 

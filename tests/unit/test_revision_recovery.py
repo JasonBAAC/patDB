@@ -44,33 +44,6 @@ def test_read_only_report(tmp_path):
     assert result['checkpoints'][0]['state']=='PREPARED'
 
 
-@pytest.mark.parametrize('point',['before','after'])
-def test_mirror_process_death(tmp_path,point):
-    pytest.importorskip('duckdb')
-    import os, subprocess, sys
-    from pathlib import Path
-    from test_reconciliation import setup
-    from patent_collector.pipeline import sync_partition
-    setup(tmp_path)
-    script='''import os,sys
-from patent_collector import pipeline
-original=pipeline.commit
-def crash(db):
-    if type(db).__module__.startswith(('duckdb','_duckdb')):
-        if db.execute('SELECT count(*) FROM applied_events').fetchone()[0]:
-            if sys.argv[2]=='after': original(db)
-            os._exit(73)
-    original(db)
-pipeline.commit=crash
-from pathlib import Path
-pipeline.sync_partition(Path(sys.argv[1]),'US',2026,0)
-'''
-    result=subprocess.run([sys.executable,'-c',script,str(tmp_path),point],env=dict(os.environ,PYTHONPATH=str(Path('src').resolve())),timeout=30)
-    assert result.returncode==73
-    sync_partition(tmp_path,'US',2026,0)
-    from patent_collector.revision_recovery import report_journal
-    assert {r['state'] for r in report_journal(tmp_path)['operations']}=={'INTERRUPTED','VERIFIED'}
-
 def test_negative_journal_offset(tmp_path):
     import pytest
     from patent_collector.revision_recovery import report_journal

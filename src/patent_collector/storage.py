@@ -51,8 +51,6 @@ class Store:
         self.db.execute('CREATE TABLE IF NOT EXISTS document_revision(document_key VARCHAR NOT NULL, revision INTEGER NOT NULL, raw_sha256 VARCHAR NOT NULL, payload VARCHAR NOT NULL, is_current BOOLEAN NOT NULL, PRIMARY KEY(document_key,revision))')
         if backend=='sqlite': self.db.execute('CREATE UNIQUE INDEX IF NOT EXISTS one_current ON document_revision(document_key) WHERE is_current=1')
         if backend=='sqlite':
-            self.db.execute('CREATE TABLE IF NOT EXISTS outbox(document_key VARCHAR NOT NULL, revision INTEGER NOT NULL, PRIMARY KEY(document_key,revision))')
-            self.db.execute('INSERT OR IGNORE INTO outbox SELECT document_key,revision FROM document_revision')
             self.db.execute('CREATE TABLE IF NOT EXISTS application_document(application_key TEXT NOT NULL, document_type TEXT NOT NULL, country TEXT NOT NULL, document_number TEXT NOT NULL, kind_code TEXT, raw_sha256 TEXT NOT NULL, selected INTEGER NOT NULL, PRIMARY KEY(application_key,country,document_number,kind_code))')
             self.db.execute('CREATE TABLE IF NOT EXISTS application_dataset(application_key TEXT NOT NULL, dataset TEXT NOT NULL, revision INTEGER NOT NULL, raw_sha256 TEXT NOT NULL, payload TEXT NOT NULL, is_current INTEGER NOT NULL, PRIMARY KEY(application_key,dataset,revision))')
         commit(self.db)
@@ -102,7 +100,6 @@ class Store:
             rev=row[0]+1 if row else 1
             self.db.execute('UPDATE document_revision SET is_current=false WHERE document_key=? AND is_current=true',[key])
             self.db.execute('INSERT INTO document_revision VALUES (?,?,?,?,?)',[key,rev,record['raw_sha256'],payload,True])
-            if self.backend=='sqlite': self.db.execute('INSERT INTO outbox VALUES (?,?)',[key,rev])
             seen(True)
             related(rev)
             commit(self.db); return rev
@@ -122,7 +119,6 @@ class Store:
         merged['cpc']=cell; rev=row[0]+1
         self.db.execute('UPDATE document_revision SET is_current=0 WHERE document_key=? AND is_current=1',(key,))
         self.db.execute('INSERT INTO document_revision VALUES (?,?,?,?,1)',(key,rev,row[1],json.dumps(merged,ensure_ascii=False,sort_keys=True)))
-        self.db.execute('INSERT INTO outbox VALUES (?,?)',(key,rev))
         for table,cols in (('document_asset','ordinal,payload'),('application_relation','application_country,application_number')):
             if self.db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name=?",(table,)).fetchone():
                 self.db.execute(f'INSERT INTO {table} SELECT document_key,?,{cols} FROM {table} WHERE document_key=? AND revision=?',(rev,key,row[0]))

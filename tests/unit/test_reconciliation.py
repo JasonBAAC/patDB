@@ -69,7 +69,7 @@ def test_registry_integration(tmp_path):
     assert r['applied']==1 and r['registry_after']=='REFRESHED'
     assert r['fingerprint_before']!=r['fingerprint_after']
     assert reconcile(tmp_path)['registry_after']=='CURRENT'
-    assert r['mirror']['partitions'][0]['status']=='MISSING'
+    assert r['mirror']['partitions'][0]['status']=='NOT_LOADED'
 
 
 def test_task_conflict(tmp_path):

@@ -42,11 +42,11 @@ def main(argv=None):
     for name in ('init','doctor'):
         s.add_parser(name).add_argument('--workspace',type=Path,default=Path('workspace'))
     f=s.add_parser('collect-fixtures'); f.add_argument('--workspace',type=Path,required=True); f.add_argument('--year',type=int,required=True); f.add_argument('files',type=Path,nargs='+')
-    for name in ('plan','job-report','job-retry','sync','audit-partition','backfill-relations'):
+    for name in ('plan','job-report','job-retry','audit-partition','backfill-relations'):
         q=s.add_parser(name); q.add_argument('--workspace',type=Path,required=True)
         if name=='plan':
             q.add_argument('country'); q.add_argument('start'); q.add_argument('end'); q.add_argument('--days',type=int,default=7)
-        elif name in ('sync','audit-partition','backfill-relations'):
+        elif name in ('audit-partition','backfill-relations'):
             q.add_argument('country'); q.add_argument('year',type=int)
         else: q.add_argument('job')
     w=s.add_parser('run-job'); w.add_argument('--workspace',type=Path,required=True); w.add_argument('job'); w.add_argument('files',type=Path,nargs='+')
@@ -115,9 +115,6 @@ def main(argv=None):
         if a.command=='recover':
             from .journal import recover
             result=recover(a.workspace,cfg['min_free_bytes']); print(json.dumps(result)); return 10 if result['failed'] else 0
-        if a.command=='sync':
-            from .pipeline import sync_partition
-            print(json.dumps({'applied':sync_partition(a.workspace,a.country,a.year,cfg['min_free_bytes'])})); return 0
         if a.command == 'collect-fixtures':
             from .pipeline import collect
             if not 1000<=a.year<=9999: return 2

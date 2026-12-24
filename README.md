@@ -55,7 +55,7 @@ Offline parser and candidate partitioned storage added. See reports/PHASE44.md a
 
 `python -m patent_collector collect-fixtures --workspace workspace --year 2026 patent.xml`
 
-Run after installing the package. The year is explicit and not an approved automatic partition rule. Re-submit the same files to resume; successful hashes are skipped. JSON report is printed to stdout. No live API requests. See reports/PHASE45.md for limitations. DuckDB replay is an unverified candidate (`patent_collector.pipeline.sync_partition`).
+Run after installing the package. The year is explicit and not an approved automatic partition rule. Re-submit the same files to resume; successful hashes are skipped. JSON report is printed to stdout. No live API requests. See reports/PHASE45.md for limitations. DuckDB replay is an unverified candidate (`patent_collector.pipeline.sync_partition`; removed 2026-12-24, replaced by `load_duckdb`/`load_sqlite` from canonical).
 
 ## Phase 4.6
 See reports/PHASE46.md for offline operational primitives and limitations.
