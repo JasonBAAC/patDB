@@ -5,3 +5,4 @@
 2026-12-24: 소유자 결정 DEC-001(MongoDB 유지), DEC-002(저장 단위 Q3-C, Q93 대체) 등록부 반영.
 2026-12-24: 소유자 결정 DEC-003~007 반영(세 DB 독립 적재, Canonical 보존, Linux/WSL2, DB 파일 분할, Specification JSON). Q29·Q123·Q272 대체.
 2026-12-24: DEC-004 Raw 원본 보존으로 확장(Q86 일부 수정), DEC-007 abstract 포함 JSON 통일(Q41 일부 수정).
+2026-12-24: 설계 문서 docs/00·02~20을 확정 요구사항과 DEC-001~007 기준으로 갱신, 추적성 매트릭스 재생성(미연결 0건). partition_year_basis=DOCUMENT_PUBLICATION_YEAR(Q127-D).

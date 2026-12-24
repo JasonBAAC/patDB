@@ -1,6 +1,6 @@
 production_enabled: false
 partition_mode: COUNTRY_YEAR
-partition_year_basis: null
+partition_year_basis: DOCUMENT_PUBLICATION_YEAR  # Q127-D 문헌 발행연도
 min_free_bytes: 10000000000
 uspto_documents_weekly_limit: 1200000
 quota_reset: null

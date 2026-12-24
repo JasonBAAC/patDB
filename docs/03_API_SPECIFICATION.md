@@ -1,3 +1,32 @@
 # API 명세
 
-USPTO 검색 필드: applicationMetaData.earliestPublicationDate (earlistPublicationDate 금지). Patent File Wrapper Documents API 그룹 주간 합산 1,200,000회. 초기화 시간 및 다른 API 그룹 한도 미검증. KIPRIS CPC GET: http://plus.kipris.or.kr/openapi/rest/patUtiModInfoSearchSevice/patentCpcInfo?applicationNumber=1020060118886&accessKey=REDACTED . 사용자 제공 샘플이며 실제 연결 미검증. 운영 전 HTTPS 지원 확인. 다른 Endpoint는 추정 금지.
+원문 Endpoint Registry (원문 6754~6780). 원문에 "확인 필요"로 남은 Endpoint는 추정하지 않는다.
+
+| Service ID | Endpoint | Method | 인증 | 응답 |
+|---|---|---|---|---|
+| KIPRIS_KR_OPEN_DATE | `openDateSearchInfo` | GET | accessKey | XML |
+| KIPRIS_KR_BIBLIO_DETAIL | `http://plus.kipris.or.kr/kipo-api/kipi/patUtiModInfoSearchSevice/getBibliographyDetailInfoSearch` (원문 6973) | GET | ServiceKey | XML |
+| KIPRIS_KR_FULLTEXT_INFO | `http://plus.kipris.or.kr/openapi/rest/patUtiModInfoSearchSevice/patentFullTextFileInfo` [Q21] | GET | accessKey | XML |
+| KIPRIS_KR_CPC | `http://plus.kipris.or.kr/openapi/rest/patUtiModInfoSearchSevice/patentCpcInfo` [Q55-KR-CPC] | GET | accessKey | XML |
+| KIPRIS_KR_FILE_DOWNLOAD | `fileToss.jsp` | GET | arg 기반 URL | Binary/XML |
+| USPTO_APPLICATION_SEARCH | `https://api.uspto.gov/api/v1/patent/applications/search` (원문 7411) | POST | x-api-key | JSON |
+| USPTO_GRANT_XML | `grantDocumentMetaData.fileLocationURI` | GET | 확인 필요 | XML |
+| USPTO_PUBLICATION_XML | `pgpubDocumentMetaData.fileLocationURI` | GET | 확인 필요 | XML |
+| USPTO_GRANT_SEARCH, USPTO_INCREMENTAL_SEARCH | 검색 API 재사용 검토 | POST | x-api-key | JSON |
+
+- 확인 필요(원문): KIPRIS 등록일·Family·변동·정정 API, `openDateSearchInfo` 기본 경로, USPTO XML 다운로드 인증, USPTO 이미지 다운로드·정정 API.
+- USPTO 검색 필드: `applicationMetaData.earliestPublicationDate` (`earlistPublicationDate` 금지) [Q55-US-FIX].
+- KIPRIS: 기본 40 requests/sec, 설정 가능 [Q36], 일일 제한 없음 [Q37], PatentDB 전용 ID [Q38-A]. ID 기준 초당 50건 이상 시 이용제한 (원문 4378).
+- USPTO: Patent File Wrapper Documents API 그룹 주간 1,200,000회 [Q71]. 경고 80%(960,000), 제한 강화 90%(1,080,000), 신규 일반 요청 중지 95%(1,140,000) [Q190-D][Q80-E]. 초기화 시점은 원문에서도 미확인 (원문 9595).
+- 제한 구현: Token Bucket 및 기간별 호출량 제한 [Q189-D], 전체·국가·API 그룹·Endpoint별 동시 요청 제한 [Q188-D].
+- HTTPS 기본·인증서 검증 [Q225-D]. KIPRIS 샘플은 http이므로 운영 전 HTTPS 지원 확인 필요. 인증키는 로그·샘플 URL에 기록 금지.
+
+## 관련 확정 요구사항 (등록부 발췌)
+
+- [Q7] KIPRIS Plus에서 현재 사용 가능한 API 상품은 무엇인가요?: API 명세서(특허/실용 등록공보)는 다음과 같다
+- [Q56] 실제 명세서 전문 XML 제공: Q56의 **KIPRIS Plus 실제 명세서 전문 XML 예시**를 확인했습니다.
+- [Q187-D] HTTP Client 관리: 데이터 소스별 Connection Pool 및 Keep-Alive
+- [Q191-D] KIPRIS Plus 호출 제한: 서비스·API·인증키별 제한 및 사용량 기록
+- [Q192-D] API 호출량 집계 기준: 전체 시도·성공·실패·재시도·차감 추정량 구분
+- [Q193-D] HTTP Timeout 설정: 연결·읽기·전체 요청·파일 다운로드별 Timeout
+- [Q228-D] JSON 및 API 응답 검증: 응답 크기·Schema·자료형·오류 응답 통합 검증
