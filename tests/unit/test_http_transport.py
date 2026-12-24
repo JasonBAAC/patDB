@@ -87,3 +87,14 @@ def test_cli_repeat_flag_parsed(tmp_path, monkeypatch):
     assert main(base + ['--limit', '100', '--repeat']) == ErrorCode.AUTH   # accepted up to the gate on the key
     assert main(base + ['--limit', '101', '--repeat']) == ErrorCode.INPUT  # batch never above 100
     assert main(base + ['--repeat']) == ErrorCode.GATE
+
+
+def test_cli_reports_error_code(tmp_path, monkeypatch, capsys):
+    """CoreError의 코드 이름을 출력 (키·URL은 포함하지 않음)."""
+    import patent_collector.kr_pipeline as kr
+    monkeypatch.setenv('KIPRIS_ACCESS_KEY', 'SECRET-KEY-VALUE-123')
+    def boom(*a, **k): raise CoreError(ErrorCode.API)
+    monkeypatch.setattr(kr, 'collect_kr', boom)
+    rc = main(['collect-kr', '--workspace', str(tmp_path), '--open-date', '20150903', '--live', '--limit', '1'])
+    err = capsys.readouterr().err
+    assert rc == 2 and 'CoreError(API)' in err and 'SECRET' not in err

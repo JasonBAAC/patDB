@@ -152,4 +152,5 @@ def main(argv=None):
         else: print('Configuration valid; production disabled')
         return 0
     except (CoreError, ValueError, ImportError, OSError, UnicodeError, yaml.YAMLError, jsonschema.ValidationError, sqlite3.Error) as exc:
-        print('Operation failed: '+type(exc).__name__,file=sys.stderr); return 2
+        name=f'CoreError({exc.code.name})' if isinstance(exc,CoreError) else type(exc).__name__
+        print('Operation failed: '+name,file=sys.stderr); return 2
