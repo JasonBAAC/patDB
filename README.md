@@ -43,7 +43,12 @@ python -m patent_collector collect-kr --workspace workspace --open-date 20150903
 python -m patent_collector collect-kr --workspace workspace --open-date 20150903 --live --limit 100 --repeat
 ```
 
-결과 Report(JSON)에는 인증키와 다운로드 `arg`가 포함되지 않습니다. 이후 `load_sqlite`·`load_duckdb`로 Canonical에서 각 DB에 적재합니다.
+결과 Report(JSON)에는 인증키와 다운로드 `arg`가 포함되지 않습니다.
+
+```bash
+python -m patent_collector reparse --workspace workspace --country KR   # 저장된 원본으로 다시 파싱 (API 호출 없음)
+python -m patent_collector load --workspace workspace --country KR      # Canonical → SQLite·DuckDB 적재 + 점검
+```
 
 ## Phase 이력
 

@@ -21,3 +21,4 @@
 2026-12-25: DEC-010(KIPRIS_ACCESS_KEY), DEC-011(KR_PublicationDate=등록공보 발행일), DEC-012(배치 최대 100건, collect-kr --repeat) 반영.
 2026-12-25: CLI 실패 메시지에 CoreError 코드 이름 표시(예: CoreError(API)).
 2026-12-25: KIPRIS PCT 국내단계 본문(PCTPatentCAFDOC) 지원, EUC-KR 선언 파일을 CP949로 복호화, 기타 최상위 요소 보존.
+2026-12-25: 저장된 원본에서 KR 문헌 다시 파싱(reparse_kr, CLI reparse), CLI load(적재+점검) 추가.

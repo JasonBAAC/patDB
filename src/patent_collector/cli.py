@@ -54,6 +54,9 @@ def main(argv=None):
         else: q.add_argument('job')
     k=s.add_parser('collect-kr'); k.add_argument('--workspace',type=Path,required=True); k.add_argument('--open-date',required=True)
     k.add_argument('--live',action='store_true'); k.add_argument('--limit',type=int); k.add_argument('--repeat',action='store_true')
+    r=s.add_parser('reparse'); r.add_argument('--workspace',type=Path,required=True); r.add_argument('--country',required=True)
+    l=s.add_parser('load'); l.add_argument('--workspace',type=Path,required=True); l.add_argument('--country',required=True)
+    l.add_argument('--target',choices=('all','sqlite','duckdb'),default='all')
     w=s.add_parser('run-job'); w.add_argument('--workspace',type=Path,required=True); w.add_argument('job'); w.add_argument('files',type=Path,nargs='+')
     c = s.add_parser('config').add_subparsers(dest='action',required=True)
     c.add_parser('show'); c.add_parser('validate')
@@ -120,6 +123,20 @@ def main(argv=None):
         if a.command=='recover':
             from .journal import recover
             result=recover(a.workspace,cfg['min_free_bytes']); print(json.dumps(result)); return 10 if result['failed'] else 0
+        if a.command == 'reparse':
+            if a.country != 'KR': return 2  # only KIPRIS documents are re-parsed for now
+            from .reparse import reparse_kr
+            result=reparse_kr(a.workspace,cfg['min_free_bytes']); print(json.dumps(result)); return 10 if result['failed'] or result['missing_raw'] else 0
+        if a.command == 'load':
+            from .duckdb_loader import load_sqlite, load_duckdb
+            from .consistency import mirror_report
+            result={}
+            if a.target in ('all','sqlite'): result['sqlite']=load_sqlite(a.workspace,a.country,cfg['min_free_bytes'])
+            if a.target in ('all','duckdb'): result['duckdb']=load_duckdb(a.workspace,a.country,cfg['min_free_bytes'])
+            check=mirror_report(a.workspace)
+            result['issues']=[i for i in check['issues'] if i['source'].split('/')[1:2]==[a.country]]
+            result['partitions']=[p for p in check['partitions'] if p['partition'].split('/')[1:2]==[a.country]]
+            print(json.dumps(result)); return 10 if result['issues'] else 0
         if a.command == 'collect-kr':
             # Live KIPRIS calls need --live; while production is disabled only bounded runs are allowed.
             if not a.live or a.limit is None: return int(ErrorCode.GATE)
