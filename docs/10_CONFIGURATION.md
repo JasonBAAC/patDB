@@ -2,7 +2,7 @@
 
 - `configs/default.yaml`, `schemas/config.schema.json`. YAML 기본 + Typed Configuration [Q211-D], 기본·환경·기능·국가별 분리 [Q212-D], 환경 Development·Test·Benchmark·Production [Q215-D]. Production 기본 비활성.
 - 현재 값: `partition_mode: COUNTRY_YEAR` [Q67], `partition_year_basis: DOCUMENT_PUBLICATION_YEAR` [Q127-D], `uspto_documents_weekly_limit: 1200000` [Q71], `quota_reset: null` (원문 미확인).
-- 저장공간 (원문 9.2): 15GB 이상 NORMAL, 10~15GB WARNING, 5~10GB RESTRICTED(선택적 수집 제한), 3~5GB CRITICAL(신규 대용량 작업 중지), 3GB 미만 EMERGENCY(안전 종료). 구현: `core.disk_level`이 5단계를 판정하고 `doctor`가 `disk_level`을 보고한다. 단계별 대응(수집 제한·중지·안전 종료)은 미구현이며, 쓰기 가드는 기존 `min_free_bytes` 10GB를 유지한다.
+- 저장공간 (원문 9.2): 15GB 이상 NORMAL, 10~15GB WARNING, 5~10GB RESTRICTED(선택적 수집 제한), 3~5GB CRITICAL(신규 대용량 작업 중지), 3GB 미만 EMERGENCY(안전 종료). 구현: `core.disk_level`이 5단계를 판정하고 `doctor`가 `disk_level`을 보고한다. 단계별 대응(수집 제한·중지·안전 종료)은 당분간 구현하지 않고 보고만 한다(소유자 결정 2026-12-24). RESTRICTED의 "선택적", CRITICAL의 "대용량" 범위가 원문에 정의되어 있지 않다. 쓰기 가드는 기존 `min_free_bytes` 10GB를 유지한다.
 - 저장공간 예산 (원문 9.1): SQLite3 10GB, DuckDB 5GB, 원본 XML·JSON 5GB, 이미지 8GB, 백업 4GB, 임시·Cache 2GB, 로그 1GB, 프로그램 3GB, 안전 여유 12GB.
 - Quota 임계값 80/90/95% [Q190-D].
 - 비밀값: OS Credential Store·환경변수·보호된 Secret 파일 [Q219-D], dotenv 환경변수 (원문 13).

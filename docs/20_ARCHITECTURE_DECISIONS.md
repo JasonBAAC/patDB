@@ -14,5 +14,10 @@
 | 출원번호 PK 단일 Row 저장 | 확정 | Q3-C, DEC-002 |
 | Linux/WSL2 운영 | 확정 | DEC-005 |
 | Bounded queue, Single Writer | 확정 | Q195-D, Q201-D |
+| Job 상태명은 구현 유지, 원문 상태와 대응표만 관리 (`13`) | 확정 | 소유자 결정 2026-12-24 |
+| Canonical 저장소: append-only 압축 JSONL, 출원 단위 revision | 확정 | Q31-D, Q3-C, DEC-003, DEC-004 |
+| Canonical 압축 gzip, 국가별 불변 Segment, 스캔 기반 revision 조회 | PROPOSED | 원문 근거 없음 |
+| MongoDB 적재기 구현 연기 (요구사항 DEC-001은 유지) | 확정 | 소유자 결정 2026-12-24 |
+| 디스크 단계별 대응은 보고만 유지 | 확정 | 소유자 결정 2026-12-24 |
 
 신규 결정은 PROPOSED 상태로 추가하며, 승인 원문과 충돌 시 원문과 소유자 결정을 우선한다.

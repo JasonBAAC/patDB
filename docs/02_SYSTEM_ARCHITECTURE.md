@@ -2,7 +2,7 @@
 
 논리 흐름: CLI → Orchestrator → Provider Adapter → Raw Storage → Parser → Normalizer → Validator → Canonical JSON → DB Loader(SQLite3 / DuckDB / MongoDB).
 
-- 세 DB는 Canonical JSON을 기준으로 각각 독립 적재 [Q15-F][DEC-003]. SQLite3 적재 후 DuckDB 동기화 방식 [Q123-B]은 대체됨. Q122(SQLite3 Source of Truth), Q124·Q125·Q204(DuckDB 동기화)는 영향 검토 대상.
+- 세 DB는 Canonical JSON을 기준으로 각각 독립 적재 [Q15-F][DEC-003]. Canonical 저장소는 `canonical.CanonicalStore`(append-only 압축 JSONL [Q31-D], 삭제 API 없음 [DEC-004])로 구현됨. DB별 적재기는 미구현. MongoDB 적재기는 구현 연기(소유자 결정 2026-12-24). SQLite3 적재 후 DuckDB 동기화 방식 [Q123-B]은 대체됨. Q122(SQLite3 Source of Truth), Q124·Q125·Q204(DuckDB 동기화)는 영향 검토 대상.
 - 역할: SQLite3 운영·조회, DuckDB 분석 [Q121-D], MongoDB 국가코드별 Collection·Document 단위 (원문 109), 초기 단일 서버 [Q52].
 - DB 적재 시점은 Configuration으로 선택 [Q69-D]. 초기 구축과 증분 동시 수행 여부 설정 [Q53].
 - 작업 단위: 국가 + 날짜 범위 + 데이터 종류 [Q73-D]. 실행 모드: 전체·증분·지정 범위·개별 재수집 [Q74-D].
