@@ -1,20 +1,43 @@
-# Patent Collector 0.2.0 - Phase 4.1
+# Patent Collector 0.58.0
 
-Python 3.11+; from this directory on Windows PowerShell:
+특허문헌 수집·정규화·적재 시스템 (USPTO ODP, KIPRIS Plus → SQLite3 / DuckDB / MongoDB). Production 비활성.
 
-```powershell
-py -3 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -e ".[dev]"
-.\.venv\Scripts\python.exe -m patent_collector version
-.\.venv\Scripts\python.exe -m patent_collector init
-.\.venv\Scripts\python.exe -m patent_collector --config workspace/configs/default.yaml config validate
-.\.venv\Scripts\python.exe -m patent_collector doctor
-.\.venv\Scripts\python.exe -m pytest -q
+- 요구사항: 승인 원문 `2026_patentDB_PRD.md`, 등록부 `requirements.json` / `docs/01_REQUIREMENTS_REGISTER.md`, 설계 `docs/00`~`docs/22`
+- 남은 Blocker와 구현 불일치: `OPEN_ISSUES.md`
+
+## 운영 환경: Linux / WSL2 Ubuntu (DEC-005)
+
+- Python 3.12 기본 (Q271-D). `pyproject.toml`의 하한은 3.11.
+- WSL2에서는 저장소와 `workspace/`를 Linux ext4 파일 시스템(예: `~/patent-collector`)에 둔다. Windows `/mnt/c`는 소규모 입력·출력 및 파일 교환용이다 (원문 21.4). WSL2 가상 디스크 여유 용량을 모니터링한다.
+- Windows 기본 개발(Q272)은 DEC-005로 대체되었다. `scripts/validate_windows.ps1`과 아래 Phase 이력의 Windows 관련 문구는 이력으로만 남긴다.
+
+## 설치 및 기본 확인
+
+저장소 루트에서 실행한다.
+
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install -e ".[dev,storage]"
+.venv/bin/python -m patent_collector version
+.venv/bin/python -m patent_collector init
+.venv/bin/python -m patent_collector --config workspace/configs/default.yaml config validate
+.venv/bin/python -m patent_collector doctor
+.venv/bin/python -m pytest -q
 ```
 
-Default configuration is bundled; use --config before subcommands to select a file. init does not overwrite existing config. doctor checks local disk and SQLite and reports key presence only; no API calls. .env.example is documentation only, not automatically loaded. Exit codes: 0 success, 1 insufficient disk, 2 invalid input or operation error.
+- `storage` extra는 DuckDB를 설치한다. 빼고 설치하면 DuckDB 테스트 일부가 skip된다.
+- `uv` 기반 설치(Q273-D)는 아직 준비되지 않았다. 현재 검증된 절차는 위의 venv + pip다.
+- 기본 설정은 패키지에 포함되어 있다. 다른 파일을 쓰려면 subcommand 앞에 `--config`를 준다. `init`은 기존 설정을 덮어쓰지 않는다.
+- `doctor`는 로컬 디스크와 SQLite를 검사하고 API Key 존재 여부만 보고한다. API는 호출하지 않는다.
+- API Key는 dotenv 환경변수로 둔다 (원문). `.env.example`은 문서용이며 자동으로 로드되지 않는다. `.env`는 git에서 제외된다.
+- 종료 코드: 0 성공, 1 디스크 부족, 2 잘못된 입력 또는 작업 오류.
 
-PRD snapshot: prd/. Production remains disabled. API adapters, DuckDB runtime, database migrations, collection, and parsing are not implemented. Candidate DDL is not executed. Missing requirement originals remain blockers (prd/OPEN_ISSUES.md). Python version floor and dependency ranges are provisional engineering choices. No Windows or clean installation test has been performed. Next: Phase 4.2 core models, IDs, hashing, logging and error handling.
+## Phase 이력
+
+아래는 Phase 4.1~4.58 작업 기록이다. 당시 상태를 그대로 담고 있어 현재 요구사항과 다를 수 있다. 예: "원문 미확보", "CPC role null", "USPTO paths blank", Windows 기준 안내. 현재 기준은 위 문서들을 따른다. 각 Phase의 상세 기록은 `reports/`에 있다.
+
+### Phase 4.1
+Python 3.11+, Windows PowerShell 기준 설치 안내(DEC-005로 대체). PRD snapshot: prd/. API adapters, DuckDB runtime, database migrations, collection, and parsing were not implemented at this phase.
 
 ## Phase 4.2 / v0.2.0
 Core primitives: DocumentId, PatentRecord, Claim, Classification, Asset, SHA-256, strict date normalization, UTC, environment credentials, allowlisted JSON logs, error registry enum, safe path, disk guard, atomic no-overwrite creation, state transitions. Configuration loader is now in config.py; CLI remains compatible.
