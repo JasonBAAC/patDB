@@ -1,4 +1,4 @@
-import argparse, json, os, shutil, sqlite3, sys
+import argparse, json, os, re, shutil, sqlite3, sys
 from pathlib import Path
 from importlib.resources import files
 import yaml
@@ -7,7 +7,7 @@ from . import __version__
 RES = files('patent_collector').joinpath('resources')
 
 from .config import load_config
-from .core import Credentials, CoreError, disk_level
+from .core import Credentials, CoreError, ErrorCode, disk_level
 
 def init_workspace(root):
     for name in ('raw','assets','db','logs','tmp','configs'):
@@ -17,6 +17,9 @@ def init_workspace(root):
             f.write(RES.joinpath('default.yaml').read_text())
     except FileExistsError:
         pass
+
+MAX_LIVE_LIMIT = 100  # PROPOSED: bounded verification runs while production is disabled
+
 
 def main(argv=None):
     p = argparse.ArgumentParser(prog='patent-collector')
@@ -49,6 +52,8 @@ def main(argv=None):
         elif name in ('audit-partition','backfill-relations'):
             q.add_argument('country'); q.add_argument('year',type=int)
         else: q.add_argument('job')
+    k=s.add_parser('collect-kr'); k.add_argument('--workspace',type=Path,required=True); k.add_argument('--open-date',required=True)
+    k.add_argument('--live',action='store_true'); k.add_argument('--limit',type=int)
     w=s.add_parser('run-job'); w.add_argument('--workspace',type=Path,required=True); w.add_argument('job'); w.add_argument('files',type=Path,nargs='+')
     c = s.add_parser('config').add_subparsers(dest='action',required=True)
     c.add_parser('show'); c.add_parser('validate')
@@ -115,6 +120,17 @@ def main(argv=None):
         if a.command=='recover':
             from .journal import recover
             result=recover(a.workspace,cfg['min_free_bytes']); print(json.dumps(result)); return 10 if result['failed'] else 0
+        if a.command == 'collect-kr':
+            # Live KIPRIS calls need --live; while production is disabled only bounded runs are allowed.
+            if not a.live or a.limit is None: return int(ErrorCode.GATE)
+            if not 1<=a.limit<=MAX_LIVE_LIMIT or not re.fullmatch(r'\d{8}',a.open_date): return int(ErrorCode.INPUT)
+            key=Credentials.from_env().kipris
+            if not key: return int(ErrorCode.AUTH)
+            from .api import Client, HttpTransport
+            from .kr_pipeline import HOST, KIPRIS_BASE, KiprisLive, collect_kr
+            client=Client(HttpTransport({'KIPRIS':KIPRIS_BASE},http_exceptions={HOST}),a.workspace,cfg['min_free_bytes'],live=True)
+            result=collect_kr(a.workspace,KiprisLive(client,key),a.open_date,cfg['min_free_bytes'],limit=a.limit)
+            print(json.dumps(result,ensure_ascii=False)); return 10 if result['failed'] else 0
         if a.command == 'collect-fixtures':
             from .pipeline import collect
             if not 1000<=a.year<=9999: return 2

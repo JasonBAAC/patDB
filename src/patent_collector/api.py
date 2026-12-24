@@ -35,6 +35,46 @@ class OfflineTransport:
         if isinstance(item, Exception): raise item
         return item
 
+class _NoRedirect(__import__('urllib.request').request.HTTPRedirectHandler):
+    def redirect_request(self, *args, **kwargs): return None  # Q226-D: never follow redirects
+
+
+class HttpTransport:
+    """Live HTTP transport. HTTPS with certificate verification by default (Q225-D); plain HTTP only
+    for hosts listed in http_exceptions. Requests stay on the registered provider host, scheme and
+    port, and redirects are never followed (Q226-D). Off unless a Client is built with live=True."""
+    def __init__(self, bases, *, http_exceptions=frozenset()):
+        from urllib.parse import urlsplit
+        import ssl, urllib.request
+        self.bases = {}
+        for provider, base in bases.items():
+            u = urlsplit(base)
+            if u.scheme not in ('https', 'http') or not u.hostname or u.path not in ('', '/') or u.query or u.username or u.password:
+                raise CoreError(ErrorCode.CONFIG)
+            if u.scheme == 'http' and u.hostname not in http_exceptions: raise CoreError(ErrorCode.CONFIG)
+            self.bases[provider] = u
+        self.opener = urllib.request.build_opener(_NoRedirect, urllib.request.HTTPSHandler(context=ssl.create_default_context()))
+
+    def __call__(self, request, timeout):
+        from urllib.parse import urlencode, urlunsplit
+        import urllib.error, urllib.request
+        base = self.bases.get(request.provider)
+        if base is None: raise CoreError(ErrorCode.CONFIG)
+        path = request.path
+        if not path.startswith('/') or path.startswith('//') or '..' in path.split('/') or '?' in path or '#' in path or '\\' in path:
+            raise CoreError(ErrorCode.INPUT)
+        if request.method != 'GET' or request.body is not None: raise CoreError(ErrorCode.INPUT)
+        url = urlunsplit((base.scheme, base.netloc, path, urlencode(request.params), ''))
+        req = urllib.request.Request(url, headers=dict(request.headers), method='GET')
+        try:
+            with self.opener.open(req, timeout=timeout) as r:
+                return Response(r.status, r.read(), dict(r.headers))
+        except urllib.error.HTTPError as e:
+            return Response(e.code, e.read() or b'', dict(e.headers or {}))
+        except urllib.error.URLError as e:
+            raise ConnectionError(type(e.reason).__name__) from None
+
+
 class Quota:
     """Conservative in-memory budget; no automatic reset or persistence."""
     def __init__(self, limit=1_200_000):
@@ -45,8 +85,8 @@ class Quota:
         self.used+=1
 
 class Client:
-    def __init__(self, transport, root: Path, minimum=10_000_000_000, *, quota=None, sleep=time.sleep, attempts=3, timeout=30):
-        if not isinstance(transport, OfflineTransport): raise CoreError(ErrorCode.GATE)
+    def __init__(self, transport, root: Path, minimum=10_000_000_000, *, quota=None, sleep=time.sleep, attempts=3, timeout=30, live=False):
+        if not (isinstance(transport, OfflineTransport) or (live is True and isinstance(transport, HttpTransport))): raise CoreError(ErrorCode.GATE)
         if attempts<1 or timeout<=0: raise ValueError('Invalid retry configuration')
         self.transport=transport; self.root=root; self.minimum=minimum
         self.quota=quota if quota is not None else Quota(); self.sleep=sleep; self.attempts=attempts; self.timeout=timeout

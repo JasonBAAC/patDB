@@ -32,6 +32,17 @@ python3 -m venv .venv
 - API Key는 dotenv 환경변수로 둔다 (원문). `.env.example`은 문서용이며 자동으로 로드되지 않는다. `.env`는 git에서 제외된다.
 - 종료 코드: 0 성공, 1 디스크 부족, 2 잘못된 입력 또는 작업 오류.
 
+## KR 문헌 수집 (KIPRIS Plus, 제한 실행)
+
+Production은 비활성 상태입니다. 실제 호출은 `--live`와 1~100 범위의 `--limit`을 지정한 제한 실행만 허용합니다. 인증키는 환경변수 `KIPRIS_ACCESS_KEY`에서만 읽습니다.
+
+```bash
+set -a; . ./.env; set +a   # 키를 셸 환경으로만 읽음 (화면·로그에 출력하지 않음)
+python -m patent_collector collect-kr --workspace workspace --open-date 20150903 --live --limit 1
+```
+
+결과 Report(JSON)에는 인증키와 다운로드 `arg`가 포함되지 않습니다. 이후 `load_sqlite`·`load_duckdb`로 Canonical에서 각 DB에 적재합니다.
+
 ## Phase 이력
 
 아래는 Phase 4.1~4.58 작업 기록이다. 당시 상태를 그대로 담고 있어 현재 요구사항과 다를 수 있다. 예: "원문 미확보", "CPC role null", "USPTO paths blank", Windows 기준 안내. 현재 기준은 위 문서들을 따른다. 각 Phase의 상세 기록은 `reports/`에 있다.

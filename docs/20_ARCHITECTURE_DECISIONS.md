@@ -10,6 +10,7 @@
 | SHA-256 | 확정 | Q151-D, Q154-D |
 | 세 DB(SQLite3·DuckDB·MongoDB) 독립 적재 | 확정 | Q15-F, DEC-001, DEC-003 |
 | SQLite outbox → DuckDB 증분 동기화 | 제거 (소유자 결정 2026-12-24) | Q123-B 대체(DEC-003). `sync_partition`·`outbox`·`stream_reconcile`·`mirror_assets`·CLI `sync` 제거, 기존 데이터는 보존. 적재는 `load_duckdb`·`load_sqlite` |
+| KR 수집 Pipeline: docsStart 계산, 초당 10건, kr_task 테이블, job id `collect-kr:<공개일>`, 분할 연도 = 공개일 연도, 실제 실행은 `--live`+`--limit`(1~100) | PROPOSED | 원문 근거 없음. 실제 API 응답으로 미검증 |
 | Canonical 기록 시점: SQLite 수집 테이블 Commit 뒤 현재 Row 기록, job_id `collect:<연도>`·`cpc:<연도>`, parser_version=패키지 버전, schema_version `1` | PROPOSED | 원문 근거 없음 |
 | DuckDB `application_current` 테이블, 전체 스캔, 분할별 트랜잭션 | PROPOSED | 원문 근거 없음 |
 | SQLite3·DuckDB COUNTRY_YEAR 분할 | 확정 | Q67, DEC-006 |
