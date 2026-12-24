@@ -39,6 +39,8 @@ Production은 비활성 상태입니다. 실제 호출은 `--live`와 1~100 범�
 ```bash
 set -a; . ./.env; set +a   # 키를 셸 환경으로만 읽음 (화면·로그에 출력하지 않음)
 python -m patent_collector collect-kr --workspace workspace --open-date 20150903 --live --limit 1
+# 한 배치 최대 100건, --repeat이면 남은 출원을 배치로 이어서 수집 (배치별 진행 상황은 stderr)
+python -m patent_collector collect-kr --workspace workspace --open-date 20150903 --live --limit 100 --repeat
 ```
 
 결과 Report(JSON)에는 인증키와 다운로드 `arg`가 포함되지 않습니다. 이후 `load_sqlite`·`load_duckdb`로 Canonical에서 각 DB에 적재합니다.

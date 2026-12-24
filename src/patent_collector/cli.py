@@ -18,7 +18,7 @@ def init_workspace(root):
     except FileExistsError:
         pass
 
-MAX_LIVE_LIMIT = 100  # PROPOSED: bounded verification runs while production is disabled
+MAX_LIVE_LIMIT = 100  # DEC-012: at most 100 applications per batch
 
 
 def main(argv=None):
@@ -53,7 +53,7 @@ def main(argv=None):
             q.add_argument('country'); q.add_argument('year',type=int)
         else: q.add_argument('job')
     k=s.add_parser('collect-kr'); k.add_argument('--workspace',type=Path,required=True); k.add_argument('--open-date',required=True)
-    k.add_argument('--live',action='store_true'); k.add_argument('--limit',type=int)
+    k.add_argument('--live',action='store_true'); k.add_argument('--limit',type=int); k.add_argument('--repeat',action='store_true')
     w=s.add_parser('run-job'); w.add_argument('--workspace',type=Path,required=True); w.add_argument('job'); w.add_argument('files',type=Path,nargs='+')
     c = s.add_parser('config').add_subparsers(dest='action',required=True)
     c.add_parser('show'); c.add_parser('validate')
@@ -129,7 +129,8 @@ def main(argv=None):
             from .api import Client, HttpTransport
             from .kr_pipeline import HOST, KIPRIS_BASE, KiprisLive, collect_kr
             client=Client(HttpTransport({'KIPRIS':KIPRIS_BASE},http_exceptions={HOST}),a.workspace,cfg['min_free_bytes'],live=True)
-            result=collect_kr(a.workspace,KiprisLive(client,key),a.open_date,cfg['min_free_bytes'],limit=a.limit)
+            progress=lambda b: print(json.dumps(b),file=sys.stderr,flush=True)
+            result=collect_kr(a.workspace,KiprisLive(client,key),a.open_date,cfg['min_free_bytes'],limit=a.limit,repeat=a.repeat,on_batch=progress)
             print(json.dumps(result,ensure_ascii=False)); return 10 if result['failed'] else 0
         if a.command == 'collect-fixtures':
             from .pipeline import collect

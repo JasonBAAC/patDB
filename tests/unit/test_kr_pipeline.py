@@ -200,3 +200,37 @@ def test_partly_unparseable_is_partial_and_retried(tmp_path):
     assert CanonicalStore(tmp_path, 0).latest('KR', 'KR1020140083007') is not None  # parsed document still stored
     a, t = api(tmp_path, [page(['1020140083007'], 1), info(FILE_URL, FILE_URL), GRANT, OPEN])
     assert collect_kr(tmp_path, a, '20150903', minimum=0)['succeeded'] == 1 and len(t.calls) == 4  # not skipped
+
+
+def apps(n):
+    return [f'10201400{i:05d}' for i in range(n)]
+
+
+def bulk_api(tmp_path, numbers, per_app):
+    """discovery (one page) then fulltext info + download per application, in order."""
+    responses = [page(numbers, len(numbers))]
+    for n in numbers[:per_app]:
+        responses += [info()]  # no full text -> DEFERRED, 1 call per application
+    return api(tmp_path, responses)
+
+
+def test_repeat_processes_all_in_batches(tmp_path):
+    nums = apps(5)
+    a, t = bulk_api(tmp_path, nums, 5)
+    seen = []
+    r = collect_kr(tmp_path, a, '20150903', minimum=0, limit=2, repeat=True, on_batch=seen.append)
+    assert (r['deferred'], r['remaining']) == (5, 0)
+    assert [b['size'] for b in r['batches']] == [2, 2, 1] and [b['batch'] for b in seen] == [1, 2, 3]
+    assert len(t.calls) == 1 + 5  # one discovery, each application attempted once per run
+
+
+def test_without_repeat_only_first_batch(tmp_path):
+    a, t = bulk_api(tmp_path, apps(5), 2)
+    r = collect_kr(tmp_path, a, '20150903', minimum=0, limit=2)
+    assert (r['deferred'], r['remaining'], len(r['batches'])) == (2, 3, 1)
+
+
+def test_repeat_requires_limit(tmp_path):
+    a, _ = bulk_api(tmp_path, apps(1), 0)
+    with pytest.raises(CoreError):
+        collect_kr(tmp_path, a, '20150903', minimum=0, repeat=True)

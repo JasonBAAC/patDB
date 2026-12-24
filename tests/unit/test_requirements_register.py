@@ -51,9 +51,9 @@ def test_owner_decisions_recorded():
     assert set(DECISIONS['DEC-001']['evidence']['affirms']) == {'Q15', 'Q52', 'Q54'}
     assert DECISIONS['DEC-002']['evidence']['affirms'] == ['Q3']
     assert DECISIONS['DEC-002']['evidence']['supersedes'] == ['Q93']
-    for d in DECISIONS.values():
+    for i, d in DECISIONS.items():
         assert d['status'] == 'CONFIRMED_OWNER_DECISION'
-        assert d['evidence']['decided'] == '2026-12-24'
+        assert d['evidence']['decided'] == ('2026-12-24' if i <= 'DEC-009' else '2026-12-25')
 
 
 def test_superseded_entries_point_to_decision():
@@ -64,7 +64,7 @@ def test_superseded_entries_point_to_decision():
 
 
 def test_conflict_decisions_d3_to_d7():
-    assert sorted(DECISIONS) == [f'DEC-00{i}' for i in range(1, 10)]
+    assert sorted(DECISIONS) == [f'DEC-{i:03d}' for i in range(1, 13)]
     assert DECISIONS['DEC-003']['evidence']['affirms'] == ['Q15']
     assert DECISIONS['DEC-005']['evidence']['affirms'] == ['Q35', 'Q51']
     assert DECISIONS['DEC-006']['evidence']['affirms'] == ['Q67']
@@ -95,3 +95,10 @@ def test_dec009_cpc_cell():
     d = DECISIONS['DEC-009']
     assert d['answer'] == "KIPRIS CPC '|' 단일 셀"
     assert d['evidence']['affirms'] == ['Q55-KR-CPC'] and d['evidence']['amends'] == ['Q42']
+
+
+def test_dec010_to_012():
+    d10, d11, d12 = DECISIONS['DEC-010'], DECISIONS['DEC-011'], DECISIONS['DEC-012']
+    assert 'KIPRIS_ACCESS_KEY' in d10['answer_meaning'] and d10['evidence']['amends_lines'] == [416, 6052, 6799]
+    assert 'KR_PublicationDate' in d11['answer_meaning']
+    assert '100' in d12['answer_meaning'] and all(d['evidence']['decided'] == '2026-12-25' for d in (d10, d11, d12))

@@ -4125,5 +4125,51 @@
    ],
    "amendment": "Q42 \"복수 값은 JSON Array\" 중 KIPRIS CPC는 '|' 구분 문자열 셀"
   }
+ },
+ {
+  "id": "DEC-010",
+  "answer": "KIPRIS_ACCESS_KEY",
+  "answer_meaning": "KIPRIS Plus 인증키 환경변수 이름을 KIPRIS_ACCESS_KEY로 통일 (기존 구현·.env.example과 동일)",
+  "status": "CONFIRMED_OWNER_DECISION",
+  "production_blocker": false,
+  "evidence": {
+   "source": "2026_patentDB_PRD.md",
+   "kind": "OWNER_DECISION",
+   "decided": "2026-12-25",
+   "amends_lines": [
+    416,
+    6052,
+    6799
+   ],
+   "amendment": "원문 표기 KIPRIS_PLUS_API_KEY 대신 KIPRIS_ACCESS_KEY 사용"
+  }
+ },
+ {
+  "id": "DEC-011",
+  "answer": "KR_PublicationDate = 등록공보 발행일",
+  "answer_meaning": "KIPRIS 등록공보(KR_RegisterPatent)의 KR_PublicationDate를 등록공보 발행일(문헌 발행일)로 사용. 분할 연도 기준 [Q127-D]에 적용",
+  "status": "CONFIRMED_OWNER_DECISION",
+  "production_blocker": false,
+  "evidence": {
+   "source": "2026_patentDB_PRD.md",
+   "kind": "OWNER_DECISION",
+   "decided": "2026-12-25",
+   "affirms": [
+    "Q127"
+   ],
+   "observed": "실제 응답 2026-12-24, 출원 1020140083007"
+  }
+ },
+ {
+  "id": "DEC-012",
+  "answer": "배치 최대 100건, 반복 수집",
+  "answer_meaning": "KR 수집은 한 배치에 최대 100건. --repeat 지정 시 Discovery로 찾은 미완료 출원 전체를 100건 이하 배치로 이어서 수집(한 실행에서 출원당 1회 시도). Production 비활성 유지",
+  "status": "CONFIRMED_OWNER_DECISION",
+  "production_blocker": false,
+  "evidence": {
+   "source": "2026_patentDB_PRD.md",
+   "kind": "OWNER_DECISION",
+   "decided": "2026-12-25"
+  }
  }
 ]

@@ -147,37 +147,56 @@ def _fetch_documents(api, number):
 
 
 @writer
-def collect_kr(root, api, open_date, minimum=10_000_000_000, *, limit=None):
+def collect_kr(root, api, open_date, minimum=10_000_000_000, *, limit=None, repeat=False, on_batch=None):
+    """Applications are processed in batches of at most `limit` (owner decision DEC-012: at most 100).
+    Without repeat only the first batch runs; with repeat the batches continue until every pending
+    application of the discovery has been attempted once in this run."""
     if not isinstance(open_date, str) or not DATE.fullmatch(open_date): raise CoreError(ErrorCode.INPUT)
     if limit is not None and limit < 1: raise CoreError(ErrorCode.INPUT)
+    if repeat and limit is None: raise CoreError(ErrorCode.INPUT)
     year, job = int(open_date[:4]), f'collect-kr:{open_date}'
     db = journal.connect(root)
     try:
         db.execute('CREATE TABLE IF NOT EXISTS kr_task(application_number TEXT PRIMARY KEY, open_date TEXT NOT NULL, status TEXT NOT NULL, error TEXT)'); commit(db)
         found = discover(api, open_date)
-        report = dict(found, patents=len(found['patents']), succeeded=0, partial=0, skipped=0, deferred=0, failed=0, remaining=0, errors={}, production_enabled=False)
-        processed = 0
+        report = dict(found, patents=len(found['patents']), succeeded=0, partial=0, skipped=0, deferred=0, failed=0, remaining=0,
+                      errors={}, batches=[], production_enabled=False)
+        pending = []
         for number in found['patents']:
             row = db.execute('SELECT status FROM kr_task WHERE application_number=?', (number,)).fetchone()
-            if row and row[0] == 'SUCCEEDED': report['skipped'] += 1; continue
-            if limit is not None and processed >= limit: report['remaining'] += 1; continue
-            processed += 1
-            db.execute('INSERT OR REPLACE INTO kr_task VALUES (?,?,?,NULL)', (number, open_date, 'RUNNING')); commit(db)
-            try:
-                docs, unparsed = _fetch_documents(api, number)
-                if docs:
-                    store = Store(root, 'KR', year, minimum=minimum)
-                    try:
-                        for record, raw in docs: store.put(record, raw)
-                        publish_current(root, store, f'KR{number}', job, minimum)
-                    finally: store.close()
-                if docs and not unparsed: status, error = 'SUCCEEDED', None
-                elif docs: status, error = 'PARTIAL', 'UNPARSEABLE_FULLTEXT'  # stored what parsed; retried next run
-                else: status, error = 'DEFERRED', 'NO_PARSEABLE_FULLTEXT' if unparsed else 'NO_FULLTEXT'
-            except (CoreError, ValueError, OSError) as exc:
-                status, error = 'FAILED', exc.code.name if isinstance(exc, CoreError) else type(exc).__name__
-                report['errors'][number] = error
-            db.execute('UPDATE kr_task SET status=?,error=? WHERE application_number=?', (status, error, number)); commit(db)
-            report[{'SUCCEEDED': 'succeeded', 'PARTIAL': 'partial', 'DEFERRED': 'deferred', 'FAILED': 'failed'}[status]] += 1
+            if row and row[0] == 'SUCCEEDED': report['skipped'] += 1
+            else: pending.append(number)
+        size = limit or len(pending) or 1
+        batches = [pending[k:k + size] for k in range(0, len(pending), size)]
+        if not repeat and batches:
+            report['remaining'] = len(pending) - len(batches[0]); batches = batches[:1]
+        for index, batch in enumerate(batches, 1):
+            counts = dict(batch=index, size=len(batch), succeeded=0, partial=0, deferred=0, failed=0)
+            for number in batch:
+                status, error = _collect_one(root, api, db, number, open_date, year, job, minimum)
+                key = {'SUCCEEDED': 'succeeded', 'PARTIAL': 'partial', 'DEFERRED': 'deferred', 'FAILED': 'failed'}[status]
+                report[key] += 1; counts[key] += 1
+                if status == 'FAILED': report['errors'][number] = error
+            report['batches'].append(counts)
+            if on_batch: on_batch(counts)
         return report
     finally: db.close()
+
+
+def _collect_one(root, api, db, number, open_date, year, job, minimum):
+    db.execute('INSERT OR REPLACE INTO kr_task VALUES (?,?,?,NULL)', (number, open_date, 'RUNNING')); commit(db)
+    try:
+        docs, unparsed = _fetch_documents(api, number)
+        if docs:
+            store = Store(root, 'KR', year, minimum=minimum)
+            try:
+                for record, raw in docs: store.put(record, raw)
+                publish_current(root, store, f'KR{number}', job, minimum)
+            finally: store.close()
+        if docs and not unparsed: status, error = 'SUCCEEDED', None
+        elif docs: status, error = 'PARTIAL', 'UNPARSEABLE_FULLTEXT'  # stored what parsed; retried next run
+        else: status, error = 'DEFERRED', 'NO_PARSEABLE_FULLTEXT' if unparsed else 'NO_FULLTEXT'
+    except (CoreError, ValueError, OSError) as exc:
+        status, error = 'FAILED', exc.code.name if isinstance(exc, CoreError) else type(exc).__name__
+    db.execute('UPDATE kr_task SET status=?,error=? WHERE application_number=?', (status, error, number)); commit(db)
+    return status, error

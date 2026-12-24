@@ -79,3 +79,11 @@ def test_cli_collect_kr_gates(tmp_path, monkeypatch):
     assert main(args + ['--live', '--limit', '0']) == ErrorCode.INPUT
     assert main(args + ['--live', '--limit', '1']) == ErrorCode.AUTH  # key only from environment
     assert main(['collect-kr', '--workspace', str(tmp_path), '--open-date', '2015-09-03', '--live', '--limit', '1']) == ErrorCode.INPUT
+
+
+def test_cli_repeat_flag_parsed(tmp_path, monkeypatch):
+    monkeypatch.delenv('KIPRIS_ACCESS_KEY', raising=False)
+    base = ['collect-kr', '--workspace', str(tmp_path), '--open-date', '20150903', '--live']
+    assert main(base + ['--limit', '100', '--repeat']) == ErrorCode.AUTH   # accepted up to the gate on the key
+    assert main(base + ['--limit', '101', '--repeat']) == ErrorCode.INPUT  # batch never above 100
+    assert main(base + ['--repeat']) == ErrorCode.GATE
