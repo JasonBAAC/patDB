@@ -22,3 +22,4 @@
 2026-12-25: CLI 실패 메시지에 CoreError 코드 이름 표시(예: CoreError(API)).
 2026-12-25: KIPRIS PCT 국내단계 본문(PCTPatentCAFDOC) 지원, EUC-KR 선언 파일을 CP949로 복호화, 기타 최상위 요소 보존.
 2026-12-25: 저장된 원본에서 KR 문헌 다시 파싱(reparse_kr, CLI reparse), CLI load(적재+점검) 추가.
+2026-12-25: 2026-01-12 공개분(특허 691건) 수집·적재, OPEN_ISSUES 정리, 작업 인계 문서(reports/SESSION_2026-12-25.md) 추가.
