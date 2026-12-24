@@ -1,7 +1,7 @@
 # 요구사항 등록부
 
 근거: 승인 원문 `2026_patentDB_PRD.md` (SHA-256 `9543027…a1b2a3`). 대조 방법과 근거 유형은 `21_SOURCE_RECONCILIATION.md` 참조.
-상태: CONFIRMED_SOURCE(원문 근거 확정), CONFIRMED_OWNER_DECISION(소유자 결정), CONFIRMED_TEXT(기존 확정 문구).
+상태: CONFIRMED_SOURCE(원문 근거 확정), CONFIRMED_OWNER_DECISION(소유자 결정), CONFIRMED_TEXT(기존 확정 문구), SUPERSEDED_BY_OWNER_DECISION(소유자 결정으로 대체).
 
 | ID | 응답 | 의미(원문 선택지) | 상태 | 근거 |
 |---|---|---|---|---|
@@ -97,7 +97,7 @@
 | Q90 | D | 재다운로드·재파싱·재검증·재적재·이미지 재처리를 개별 선택 가능 | CONFIRMED_SOURCE | RECOMMENDED_FORM_ACCEPTED 9767 |
 | Q91 | C | 원본 특허번호와 정규화된 특허번호 모두 저장 | CONFIRMED_SOURCE | RECOMMENDED_FORM_ACCEPTED 10412 |
 | Q92 | E | D 방식의 업무 식별자와 내부 DB용 ID를 함께 사용 | CONFIRMED_SOURCE | RECOMMENDED_FORM_ACCEPTED 10413 |
-| Q93 | C | 출원·문헌 테이블 분리 및 관계 테이블 추가 | CONFIRMED_SOURCE | RECOMMENDED_FORM_ACCEPTED 10414 |
+| Q93 | C | 출원·문헌 테이블 분리 및 관계 테이블 추가 | SUPERSEDED_BY_OWNER_DECISION (DEC-002) | RECOMMENDED_FORM_ACCEPTED 10414 |
 | Q94 | C | 원본 Kind Code와 정규화된 문헌 유형 저장 | CONFIRMED_SOURCE | RECOMMENDED_FORM_ACCEPTED 10415 |
 | Q95 | D | 논리적 표준은 `YYYY-MM-DD`, DB별 적합한 자료형 사용 | CONFIRMED_SOURCE | RECOMMENDED_FORM_ACCEPTED 10416 |
 | Q96 | D | `NULL` 저장 및 필요 시 누락 원인 별도 기록 | CONFIRMED_SOURCE | RECOMMENDED_FORM_ACCEPTED 10417 |
@@ -307,3 +307,5 @@
 | Q300 | D | 통합 PRD·개발 명세·Schema·테스트·AI 개발 지침 패키지 | CONFIRMED_SOURCE | RECOMMENDED_FORM_ACCEPTED 18579 |
 | Q55-US-FIX | applicationMetaData.earliestPublicationDate |  | CONFIRMED_TEXT |  |
 | Q55-KR-CPC | patentCpcInfo |  | CONFIRMED_TEXT |  |
+| DEC-001 | MongoDB 유지 | SQLite3·DuckDB·MongoDB 세 DB 적재 유지 (Q15·Q52·Q54 재확인) | CONFIRMED_OWNER_DECISION | OWNER_DECISION 2026-12-24 |
+| DEC-002 | 저장 단위는 Q3-C | 출원번호(PK) 기준 하나의 Row에 공개·등록문헌 함께 저장. Q93 대체, Q82·Q135~Q137 영향 검토 | CONFIRMED_OWNER_DECISION | OWNER_DECISION 2026-12-24 |

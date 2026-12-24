@@ -1201,13 +1201,14 @@
   "id": "Q93",
   "answer": "C",
   "answer_meaning": "출원·문헌 테이블 분리 및 관계 테이블 추가",
-  "status": "CONFIRMED_SOURCE",
+  "status": "SUPERSEDED_BY_OWNER_DECISION",
   "production_blocker": false,
   "evidence": {
    "source": "2026_patentDB_PRD.md",
    "kind": "RECOMMENDED_FORM_ACCEPTED",
    "line": 10414,
-   "question_line": 9929
+   "question_line": 9929,
+   "superseded_by": "DEC-002"
   }
  },
  {
@@ -3912,5 +3913,52 @@
   "answer": "patentCpcInfo",
   "status": "CONFIRMED_TEXT",
   "production_blocker": false
+ },
+ {
+  "id": "DEC-001",
+  "answer": "MongoDB 유지",
+  "answer_meaning": "SQLite3·DuckDB·MongoDB 세 DB 적재 요구사항 유지 (원문 9319행 이후 누락분 포함)",
+  "status": "CONFIRMED_OWNER_DECISION",
+  "production_blocker": false,
+  "evidence": {
+   "source": "2026_patentDB_PRD.md",
+   "kind": "OWNER_DECISION",
+   "decided": "2026-12-24",
+   "affirms": [
+    "Q15",
+    "Q52",
+    "Q54"
+   ],
+   "lines": [
+    53,
+    109
+   ],
+   "conflict": "docs/22_DESIGN_RECONCILIATION.md D-1"
+  }
+ },
+ {
+  "id": "DEC-002",
+  "answer": "저장 단위는 Q3-C",
+  "answer_meaning": "출원번호(applicationNumber, Primary Key) 기준 하나의 Row에 공개·등록문헌을 함께 저장",
+  "status": "CONFIRMED_OWNER_DECISION",
+  "production_blocker": false,
+  "evidence": {
+   "source": "2026_patentDB_PRD.md",
+   "kind": "OWNER_DECISION",
+   "decided": "2026-12-24",
+   "affirms": [
+    "Q3"
+   ],
+   "supersedes": [
+    "Q93"
+   ],
+   "review": [
+    "Q82",
+    "Q135",
+    "Q136",
+    "Q137"
+   ],
+   "conflict": "docs/22_DESIGN_RECONCILIATION.md D-2"
+  }
  }
 ]
